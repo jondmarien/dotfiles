@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "darknet.sep",
+  "name": "Darknet Separator",
+  "version": "1.0.0",
+  "author": "chrono",
+  "description": "Dim group separator",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Darknet Separator",
+    "description": "Thin divider between widget groups",
+    "category": "Layout",
+    "allowMultiple": true,
+    "defaultSection": "right"
+  }
+}
