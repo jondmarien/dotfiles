@@ -1,0 +1,147 @@
+{
+  "left": [
+    {
+      "id": "omarchy.menu"
+    },
+    {
+      "id": "chrono.workspaces"
+    },
+    {
+      "gridColumns": 3,
+      "id": "3lymn.plugin-drawer",
+      "scale": 0.4,
+      "widgets": [
+        "jankeesvw.time-machine",
+        "io.github.elevate08.qs-bitwarden-cli",
+        "jobo.desktop-ambience",
+        "pretty.omagen"
+      ]
+    },
+    {
+      "id": "darknet.sep"
+    },
+    {
+      "id": "darknet.prompt"
+    },
+    {
+      "id": "darknet.sep"
+    },
+    {
+      "audioQuality": "320 kbps",
+      "deviceName": "Omarchy Spotify",
+      "id": "quickshell.spotify",
+      "idleShutdownMinutes": 15,
+      "maxBarTextWidth": "240",
+      "scrollBarText": "On",
+      "scrollSpeed": "1",
+      "shortcutHints": "Off",
+      "shortcutPlayer": "Omarchy Music app",
+      "showArtistName": "On",
+      "showMiniPlayer": "On",
+      "showPausedTrack": "On",
+      "showTrackTitle": "On"
+    },
+    {
+      "id": "my.cava"
+    }
+  ],
+  "centerBegin": [
+    {
+      "id": "omarchy.indicators"
+    }
+  ],
+  "center": [
+    {
+      "id": "omarchy.clock",
+      "format": "'[ 'ddd h:mm:ss AP' ]'",
+      "formatAlt": "d MMMM 'W'ww yyyy",
+      "verticalFormat": "h\nmm\nAP",
+      "birthYear": 1999,
+      "lifeExpectancy": 90
+    },
+    {
+      "cities": [
+        {
+          "name": "Toronto",
+          "zone": "America/Toronto"
+        },
+        {
+          "name": "London",
+          "zone": "Europe/London"
+        },
+        {
+          "name": "Dubai",
+          "zone": "Asia/Dubai"
+        },
+        {
+          "name": "Tokyo",
+          "zone": "Asia/Tokyo"
+        },
+        {
+          "name": "Los Angeles",
+          "zone": "America/Los_Angeles"
+        }
+      ],
+      "id": "omarchy.elsewhen"
+    },
+    {
+      "id": "omarchy.weather"
+    }
+  ],
+  "centerEnd": [
+    {
+      "id": "omarchy.system-update"
+    }
+  ],
+  "right": [
+    {
+      "id": "darknet.sparks"
+    },
+    {
+      "id": "darknet.sep"
+    },
+    {
+      "id": "darknet.netsec"
+    },
+    {
+      "id": "omarchy.tailscale"
+    },
+    {
+      "id": "darknet.sep"
+    },
+    {
+      "id": "akitaonrails.ai-usagebar",
+      "lastSelectedEntryId": "opencode-go",
+      "showProvider": true,
+      "showValue": true
+    },
+    {
+      "id": "omarchy.agents"
+    },
+    {
+      "id": "io.github.erikburdett.diskspace"
+    },
+    {
+      "id": "darknet.sep"
+    },
+    {
+      "id": "omarchy.keyboard-layout"
+    },
+    {
+      "id": "omarchy.bluetooth"
+    },
+    {
+      "id": "omarchy.network"
+    },
+    {
+      "id": "omarchy.audio"
+    },
+    {
+      "id": "omarchy.monitor"
+    },
+    {
+      "id": "omarchy.power"
+    }
+  ],
+  "tray": []
+}

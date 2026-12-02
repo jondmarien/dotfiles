@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "darknet.plate",
+  "name": "Darknet Bar Plate",
+  "version": "1.0.0",
+  "author": "chrono",
+  "description": "Custom-shaped glass plate drawn behind a clear top bar (pill, cyber, tab)",
+  "kinds": ["service"],
+  "entryPoints": { "service": "Service.qml" }
+}

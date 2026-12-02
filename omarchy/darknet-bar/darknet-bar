@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Switch the Omarchy bar between darknet layouts.
+#   darknet-bar <console|zephyr|original> [top|bottom|left|right]
+# console  = full hacker console, glassy background
+# zephyr   = minimal: word workspace, data rope, odometer clock, no background
+# original = the layout you had before darknet (restored verbatim)
+set -euo pipefail
+
+dir="$(dirname "$(readlink -f "$0")")"
+config="$HOME/.config/omarchy/shell.json"
+
+#   darknet-bar shape <pill|cyber|tab|flat>
+# pill/cyber/tab draw a custom glass plate behind a clear bar (darknet.plate);
+# flat goes back to the stock glassy strip.
+if [[ ${1:-} == shape ]]; then
+  shape="${2:-}"
+  [[ $shape =~ ^(pill|cyber|tab|flat)$ ]] || { echo "usage: darknet-bar shape <pill|cyber|tab|flat>" >&2; exit 1; }
+  printf '%s\n' "$shape" >"$dir/shape"
+  if [[ $shape == flat ]]; then
+    omarchy bar background glassy >/dev/null
+  else
+    omarchy bar background none >/dev/null
+  fi
+  echo "bar shape: $shape"
+  exit 0
+fi
+
+layout="${1:-}"
+position="${2:-}"
+
+case "$layout" in
+  console)  background=$([[ $(cat "$dir/shape" 2>/dev/null) =~ ^(pill|cyber|tab)$ ]] && echo none || echo glassy) ;;
+  zephyr)   background=none ;;
+  original) background=opaque ;;
+  *) echo "usage: darknet-bar <console|zephyr|original> [top|bottom|left|right]" >&2; exit 1 ;;
+esac
+
+file="$dir/layouts/$layout.json"
+[[ -f $file ]] || { echo "missing $file" >&2; exit 1; }
+if [[ -n $position && ! $position =~ ^(top|bottom|left|right)$ ]]; then
+  echo "position must be top, bottom, left or right" >&2; exit 1
+fi
+
+cp "$config" "$config.bak.darknet"
+tmp=$(mktemp)
+jq --slurpfile l "$file" '.bar.layout = $l[0]' "$config" >"$tmp"
+mv "$tmp" "$config"
+
+omarchy bar background "$background" >/dev/null
+[[ -n $position ]] && omarchy bar position "$position" >/dev/null
+echo "bar: $layout${position:+ ($position)}, background $background"
