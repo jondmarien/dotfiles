@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "darknet.rope",
+  "name": "Darknet Rope",
+  "version": "1.0.0",
+  "author": "chrono",
+  "description": "Long data line with end nodes",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Darknet Rope",
+    "description": "Line spanning a fraction of the screen",
+    "category": "Layout",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  }
+}

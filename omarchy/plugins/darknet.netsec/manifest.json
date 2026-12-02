@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "darknet.netsec",
+  "name": "Darknet NetSec",
+  "version": "1.0.0",
+  "author": "chrono",
+  "description": "VPN state and local IP",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Darknet NetSec",
+    "description": "SECURE/EXPOSED by VPN state, local IP (click to hide it)",
+    "category": "Network",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

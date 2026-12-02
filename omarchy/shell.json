@@ -1,0 +1,194 @@
+{
+  "bar": {
+    "background": "none",
+    "layout": {
+      "center": [
+        {
+          "birthYear": 1999,
+          "format": "'[ 'ddd h:mm:ss AP' ]'",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "lifeExpectancy": 90,
+          "verticalFormat": "h\nmm\nAP"
+        },
+        {
+          "cities": [
+            {
+              "name": "Toronto",
+              "zone": "America/Toronto"
+            },
+            {
+              "name": "London",
+              "zone": "Europe/London"
+            },
+            {
+              "name": "Dubai",
+              "zone": "Asia/Dubai"
+            },
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
+            },
+            {
+              "name": "Los Angeles",
+              "zone": "America/Los_Angeles"
+            }
+          ],
+          "id": "omarchy.elsewhen"
+        },
+        {
+          "id": "omarchy.weather"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "id": "omarchy.system-update"
+        }
+      ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "chrono.workspaces"
+        },
+        {
+          "gridColumns": 3,
+          "id": "3lymn.plugin-drawer",
+          "scale": 0.4,
+          "widgets": [
+            "jankeesvw.time-machine",
+            "io.github.elevate08.qs-bitwarden-cli",
+            "jobo.desktop-ambience",
+            "pretty.omagen"
+          ]
+        },
+        {
+          "id": "darknet.sep"
+        },
+        {
+          "id": "darknet.prompt"
+        },
+        {
+          "id": "darknet.sep"
+        },
+        {
+          "audioQuality": "320 kbps",
+          "deviceName": "Omarchy Spotify",
+          "id": "quickshell.spotify",
+          "idleShutdownMinutes": 15,
+          "maxBarTextWidth": "240",
+          "scrollBarText": "On",
+          "scrollSpeed": "1",
+          "shortcutHints": "Off",
+          "shortcutPlayer": "Omarchy Music app",
+          "showArtistName": "On",
+          "showMiniPlayer": "On",
+          "showPausedTrack": "On",
+          "showTrackTitle": "On"
+        },
+        {
+          "id": "my.cava"
+        }
+      ],
+      "right": [
+        {
+          "id": "darknet.sparks"
+        },
+        {
+          "id": "darknet.sep"
+        },
+        {
+          "id": "darknet.netsec"
+        },
+        {
+          "id": "omarchy.tailscale"
+        },
+        {
+          "id": "darknet.sep"
+        },
+        {
+          "id": "akitaonrails.ai-usagebar",
+          "lastSelectedEntryId": "opencode-go",
+          "showProvider": true,
+          "showValue": true
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "io.github.erikburdett.diskspace"
+        },
+        {
+          "id": "darknet.sep"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.monitor"
+        },
+        {
+          "id": "omarchy.power"
+        }
+      ],
+      "tray": []
+    },
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "io.github.sirjul1337.lock-explorer"
+  ],
+  "disabledPlugins": [
+    "omarchy.lock",
+    "omarchy.reminders"
+  ],
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
+  },
+  "plugins": [
+    {
+      "boot": "terminal",
+      "design": "editorial",
+      "id": "io.github.sirjul1337.lock-explorer",
+      "unlock": "fade"
+    },
+    {
+      "id": "jankeesvw.time-machine"
+    },
+    {
+      "id": "io.github.elevate08.qs-bitwarden-cli"
+    },
+    {
+      "id": "jobo.desktop-ambience"
+    },
+    {
+      "id": "pretty.omagen"
+    },
+    {
+      "id": "io.voxtype.settings"
+    },
+    {
+      "id": "darknet.plate"
+    },
+    {
+      "id": "darknet.saverbar"
+    }
+  ],
+  "version": 1
+}

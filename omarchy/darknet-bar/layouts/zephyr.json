@@ -1,0 +1,53 @@
+{
+  "left": [
+    {
+      "id": "chrono.workspaces",
+      "style": "word"
+    },
+    {
+      "audioQuality": "320 kbps",
+      "deviceName": "Omarchy Spotify",
+      "id": "quickshell.spotify",
+      "idleShutdownMinutes": 15,
+      "maxBarTextWidth": "240",
+      "scrollBarText": "On",
+      "scrollSpeed": "1",
+      "shortcutHints": "Off",
+      "shortcutPlayer": "Omarchy Music app",
+      "showArtistName": "On",
+      "showMiniPlayer": "On",
+      "showPausedTrack": "On",
+      "showTrackTitle": "On"
+    },
+    {
+      "id": "my.cava"
+    }
+  ],
+  "centerBegin": [],
+  "center": [
+    {
+      "id": "darknet.rope",
+      "fraction": 0.38
+    }
+  ],
+  "centerEnd": [],
+  "right": [
+    {
+      "id": "omarchy.indicators"
+    },
+    {
+      "id": "omarchy.network"
+    },
+    {
+      "id": "omarchy.audio"
+    },
+    {
+      "id": "omarchy.power"
+    },
+    {
+      "id": "darknet.clock",
+      "showSeconds": true
+    }
+  ],
+  "tray": []
+}
