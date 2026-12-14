@@ -11,6 +11,7 @@ import qs.Ui
 BarWidget {
   id: root
   moduleName: "darknet.prompt"
+  readonly property bool tooltipHovered: hover.containsMouse
 
   readonly property var toplevel: ToplevelManager.activeToplevel
   readonly property string title: toplevel ? (toplevel.title || toplevel.appId || "") : ""
@@ -134,6 +135,7 @@ BarWidget {
   }
 
   MouseArea {
+    id: hover
     anchors.fill: parent
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton
