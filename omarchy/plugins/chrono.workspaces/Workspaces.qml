@@ -39,7 +39,7 @@ BarWidget {
   }
 
   FileView {
-    path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/omarchy/monitor-workspaces"
+    path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/omarchy/monitors/workspaces"
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
@@ -102,7 +102,7 @@ BarWidget {
   }
 
   function dispatch(expression) {
-    if (root.bar) root.bar.run("hyprctl dispatch " + Util.shellQuote(expression))
+    Hyprland.dispatch(expression)
   }
 
   function focusWorkspace(id) {
@@ -287,6 +287,7 @@ BarWidget {
     }
 
     property real offset: 0
+    readonly property bool tooltipHovered: wordHover.containsMouse
     Text {
       id: wordText
       textFormat: Text.PlainText
@@ -319,6 +320,7 @@ BarWidget {
     }
 
     MouseArea {
+      id: wordHover
       anchors.fill: parent
       onWheel: function(wheel) { root.scrollWorkspaces(wheel.angleDelta.y) }
       onEntered: if (root.bar) root.bar.showTooltip(wordBox, "workspace " + root.shownSlot + " · " + root.activeMode + " · scroll to switch")
@@ -384,6 +386,7 @@ BarWidget {
 
         width: root.cellW
         height: root.cellH
+        readonly property bool tooltipHovered: cellHover.containsMouse
 
         Text {
           id: label
@@ -400,6 +403,7 @@ BarWidget {
         }
 
         MouseArea {
+          id: cellHover
           anchors.fill: parent
           hoverEnabled: true
           cursorShape: Qt.PointingHandCursor

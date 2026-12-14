@@ -9,6 +9,7 @@ import qs.Ui
 BarWidget {
   id: root
   moduleName: "darknet.sparks"
+  readonly property bool tooltipHovered: hover.containsMouse
 
   readonly property int samples: 24
   readonly property int periodMs: 1500
@@ -229,6 +230,7 @@ BarWidget {
   }
 
   MouseArea {
+    id: hover
     anchors.fill: parent
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor

@@ -10,6 +10,7 @@ import qs.Ui
 BarWidget {
   id: root
   moduleName: "darknet.netsec"
+  readonly property bool tooltipHovered: hover.containsMouse
 
   readonly property color fg: root.bar ? root.bar.barForeground : Commons.Color.foreground
   readonly property color hot: Commons.Color.urgent
@@ -109,15 +110,23 @@ BarWidget {
     font.pixelSize: Style.font.body
   }
 
-  MouseArea {
-    anchors.fill: parent
-    hoverEnabled: true
-    cursorShape: Qt.PointingHandCursor
-    onClicked: root.masked = !root.masked
-    onEntered: if (root.bar) root.bar.showTooltip(root,
+  function showTip() {
+    if (root.bar) root.bar.showTooltip(root,
       (root.secure ? "VPN up: " + root.vpns.join(", ") : "No VPN interface up")
       + (root.lanIp ? " · " + root.lanIf + " " + (root.masked ? "(hidden)" : root.lanIp) : "")
       + " · click: " + (root.masked ? "show" : "hide") + " IP")
+  }
+
+  MouseArea {
+    id: hover
+    anchors.fill: parent
+    hoverEnabled: true
+    cursorShape: Qt.PointingHandCursor
+    onClicked: {
+      root.masked = !root.masked
+      root.showTip()
+    }
+    onEntered: root.showTip()
     onExited: if (root.bar) root.bar.hideTooltip(root)
   }
 }

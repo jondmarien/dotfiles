@@ -9,6 +9,7 @@ import qs.Ui
 BarWidget {
   id: root
   moduleName: "darknet.clock"
+  readonly property bool tooltipHovered: hover.containsMouse
 
   readonly property bool use24: setting("use24Hour", false) === true
   property bool showSeconds: setting("showSeconds", true) !== false
@@ -122,6 +123,7 @@ BarWidget {
   implicitHeight: root.vertical ? body.implicitHeight + Style.space(10) : root.barSize
 
   MouseArea {
+    id: hover
     anchors.fill: parent
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor

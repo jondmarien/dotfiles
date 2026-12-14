@@ -137,6 +137,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
@@ -150,24 +153,17 @@
     },
     "position": "top"
   },
-  "cloneSourceRestores": [
-    "io.github.sirjul1337.lock-explorer"
-  ],
   "disabledPlugins": [
-    "omarchy.lock",
     "omarchy.reminders"
   ],
+  "dock": {
+    "visibility": "hidden"
+  },
   "idle": {
     "lock": 300,
     "screensaver": 150
   },
   "plugins": [
-    {
-      "boot": "terminal",
-      "design": "editorial",
-      "id": "io.github.sirjul1337.lock-explorer",
-      "unlock": "fade"
-    },
     {
       "id": "jankeesvw.time-machine"
     },

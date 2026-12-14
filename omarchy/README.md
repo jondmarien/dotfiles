@@ -37,6 +37,7 @@ cp -r themes/darknet ~/.config/omarchy/themes/
 cp -r plugins/* ~/.config/omarchy/plugins/
 cp -r darknet-bar ~/.config/omarchy/
 ln -sf ~/.config/omarchy/darknet-bar/darknet-bar ~/.local/bin/darknet-bar
+darknet-bar snapshot   # save your current bar so `darknet-bar original` can restore it
 
 # Back up first — these replace your own files
 cp shell.json shell.toml ~/.config/omarchy/
@@ -49,12 +50,19 @@ omarchy restart shell
 
 `shell.json` references some third-party plugins (Spotify, cava, plugin drawer, AI usage bar, disk space, …). Install them with `omarchy plugin add <git-url>` or remove their entries.
 
+`shell.json` keeps Omarchy's stock lock screen (`omarchy.lock`) on. To use a third-party lock plugin instead, install it first, then disable `omarchy.lock`. Disabling it with nothing installed in its place leaves idle and manual locking with no lock screen.
+
+Tested on Omarchy 4.6.1.
+
 ## Usage
 
 ```bash
 darknet-bar shape cyber      # cyber | pill | tab | flat
 darknet-bar console top      # console | zephyr | original, optional position
+darknet-bar original         # restore the bar saved by `darknet-bar snapshot`
 ```
+
+The first layout switch also saves a snapshot if none exists. The snapshot holds the whole bar (layout, background, position) and is never overwritten.
 
 Notes:
 

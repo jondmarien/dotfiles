@@ -3,11 +3,26 @@
 #   darknet-bar <console|zephyr|original> [top|bottom|left|right]
 # console  = full hacker console, glassy background
 # zephyr   = minimal: word workspace, data rope, odometer clock, no background
-# original = the layout you had before darknet (restored verbatim)
+# original = the bar you had before darknet (layout, background, position)
+#   darknet-bar snapshot   save the current bar as "original" (once; run it
+#                          before installing darknet's shell.json)
 set -euo pipefail
 
 dir="$(dirname "$(readlink -f "$0")")"
 config="$HOME/.config/omarchy/shell.json"
+original="$dir/layouts/original.json"
+
+# Keep the first bar we ever saw, separate from the per-switch backup.
+snapshot() {
+  [[ -f $original ]] && return 0
+  jq '.bar // {}' "$config" >"$original"
+  echo "saved current bar as original"
+}
+
+if [[ ${1:-} == snapshot ]]; then
+  snapshot
+  exit 0
+fi
 
 #   darknet-bar shape <pill|cyber|tab|flat>
 # pill/cyber/tab draw a custom glass plate behind a clear bar (darknet.plate);
@@ -31,21 +46,31 @@ position="${2:-}"
 case "$layout" in
   console)  background=$([[ $(cat "$dir/shape" 2>/dev/null) =~ ^(pill|cyber|tab)$ ]] && echo none || echo glassy) ;;
   zephyr)   background=none ;;
-  original) background=opaque ;;
-  *) echo "usage: darknet-bar <console|zephyr|original> [top|bottom|left|right]" >&2; exit 1 ;;
+  original) background="" ;;
+  *) echo "usage: darknet-bar <console|zephyr|original|snapshot> [top|bottom|left|right]" >&2; exit 1 ;;
 esac
 
-file="$dir/layouts/$layout.json"
-[[ -f $file ]] || { echo "missing $file" >&2; exit 1; }
 if [[ -n $position && ! $position =~ ^(top|bottom|left|right)$ ]]; then
   echo "position must be top, bottom, left or right" >&2; exit 1
 fi
 
-cp "$config" "$config.bak.darknet"
 tmp=$(mktemp)
-jq --slurpfile l "$file" '.bar.layout = $l[0]' "$config" >"$tmp"
+if [[ $layout == original ]]; then
+  [[ -f $original ]] || { echo "no original bar saved (darknet-bar snapshot saves one)" >&2; exit 1; }
+  cp "$config" "$config.bak.darknet"
+  # Older snapshots hold just the layout; newer ones hold the whole bar.
+  jq --slurpfile o "$original" \
+    'if ($o[0] | has("layout")) then .bar = $o[0] else .bar.layout = $o[0] end' "$config" >"$tmp"
+  jq -e 'has("layout")' "$original" >/dev/null || background=opaque
+else
+  file="$dir/layouts/$layout.json"
+  [[ -f $file ]] || { echo "missing $file" >&2; exit 1; }
+  snapshot
+  cp "$config" "$config.bak.darknet"
+  jq --slurpfile l "$file" '.bar.layout = $l[0]' "$config" >"$tmp"
+fi
 mv "$tmp" "$config"
 
-omarchy bar background "$background" >/dev/null
+[[ -n $background ]] && omarchy bar background "$background" >/dev/null
 [[ -n $position ]] && omarchy bar position "$position" >/dev/null
-echo "bar: $layout${position:+ ($position)}, background $background"
+echo "bar: $layout${position:+ ($position)}${background:+, background $background}"
