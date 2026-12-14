@@ -31,6 +31,49 @@ This repository contains configuration files for a fully customized Windows 11 d
 
 </details>
 
+## Omarchy (Linux)
+
+The [`omarchy/`](omarchy/) folder holds a hacker-console setup for [Omarchy](https://omarchy.org/) (Arch + Hyprland + Quickshell), tested on Omarchy 4.6.1.
+
+![darknet wallpaper](omarchy/themes/darknet/backgrounds/1-netscape.jpg)
+
+<details>
+<summary><strong>What's included</strong></summary>
+
+- **darknet theme**: purple `#b14bff` accent, phosphor-green text, purple-black background, purple Yaru icons and the netscape wallpaper
+- **Custom top bar**: console layout with hex workspace labels, a `user@host` prompt showing the focused window, CPU/MEM/NET sparklines, a VPN status indicator and a centered clock, world clock and weather
+- **Bar shapes**: a frosted-glass plate behind the bar (`cyber`, `pill`, `tab` or `flat`)
+- **See-through terminals**: foot, kitty, ghostty and alacritty at 0.6 opacity
+- **Hyprland tweaks**: rounded window corners and blur under the bar plate
+- **Screensaver**: hides the bar so the screensaver covers the whole screen
+
+</details>
+
+<details>
+<summary><strong>Quick start</strong></summary>
+
+```bash
+cd omarchy
+cp -r themes/darknet ~/.config/omarchy/themes/
+cp -r plugins/* ~/.config/omarchy/plugins/
+cp -r darknet-bar ~/.config/omarchy/
+ln -sf ~/.config/omarchy/darknet-bar/darknet-bar ~/.local/bin/darknet-bar
+darknet-bar snapshot          # save your current bar first
+
+# Back up first: these replace your own files
+cp shell.json shell.toml ~/.config/omarchy/
+cp hypr/looknfeel.lua hypr/hyprland.lua ~/.config/hypr/
+
+omarchy theme set darknet
+omarchy restart shell
+```
+
+Switch layouts and shapes afterwards with `darknet-bar console top` (`console`, `zephyr` or `original`) and `darknet-bar shape cyber` (`cyber`, `pill`, `tab` or `flat`).
+
+See [`omarchy/README.md`](omarchy/README.md) for the full install, including the `shell.json`, `shell.toml` and Hyprland files, plus notes on third-party plugins and the lock screen.
+
+</details>
+
 ## Architecture Highlights
 
 <details>
