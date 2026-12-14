@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "darknet.saverbar",
+  "name": "Darknet Screensaver Bar Hide",
+  "version": "1.0.0",
+  "author": "chrono",
+  "description": "Hides the bar while the screensaver is open so it covers the whole screen",
+  "kinds": ["service"],
+  "entryPoints": { "service": "Service.qml" }
+}

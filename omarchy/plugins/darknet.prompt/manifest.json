@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "darknet.prompt",
+  "name": "Darknet Prompt",
+  "version": "1.0.0",
+  "author": "chrono",
+  "description": "Shell prompt that types out the focused window title",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Darknet Prompt",
+    "description": "user@host prompt plus the focused window, typed out",
+    "category": "Compositor",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}

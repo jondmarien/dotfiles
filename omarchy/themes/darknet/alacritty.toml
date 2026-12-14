@@ -1,0 +1,51 @@
+[colors.primary]
+background = "#07050c"
+foreground = "#a8e6b4"
+
+[colors.cursor]
+text = "#07050c"
+cursor = "#d6ffe0"
+
+[colors.vi_mode_cursor]
+text = "#07050c"
+cursor = "#d6ffe0"
+
+[colors.search.matches]
+foreground = "#07050c"
+background = "#ffb000"
+
+[colors.search.focused_match]
+foreground = "#07050c"
+background = "#ff3b5c"
+
+[colors.footer_bar]
+foreground = "#07050c"
+background = "#a8e6b4"
+
+[colors.selection]
+text = "#d6ffe0"
+background = "#2a1645"
+
+[colors.normal]
+black = "#07050c"
+red = "#ff3b5c"
+green = "#00ff41"
+yellow = "#ffb000"
+blue = "#5a8cff"
+magenta = "#b14bff"
+cyan = "#00e5c0"
+white = "#a8e6b4"
+
+[colors.bright]
+black = "#3a2a55"
+red = "#ff6b85"
+green = "#6bff8f"
+yellow = "#ffd25a"
+blue = "#8cb0ff"
+magenta = "#d6a0ff"
+cyan = "#5cffe0"
+white = "#d6ffe0"
+
+# darknet: see-through background
+[window]
+opacity = 0.6
