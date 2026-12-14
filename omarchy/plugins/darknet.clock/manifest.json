@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "darknet.clock",
+  "name": "Darknet Odometer Clock",
+  "version": "1.0.0",
+  "author": "chrono",
+  "description": "12-hour clock with rolling digits cut out of colour blocks",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Darknet Clock",
+    "description": "Rolling-digit clock; click toggles seconds",
+    "category": "Time",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "darknet.sparks",
+  "name": "Darknet Sparks",
+  "version": "1.0.0",
+  "author": "chrono",
+  "description": "Live CPU, memory and network sparklines",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Darknet Sparks",
+    "description": "Scrolling CPU / MEM / NET graphs; click opens btop",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

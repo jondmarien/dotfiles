@@ -1,0 +1,10 @@
+[bar]
+# darknet: a little taller than stock so sparklines and the odometer clock
+# have room; vertical width fits 0x labels and stacked graphs.
+background       = "#07050c"
+background-alpha = 0.6
+text             = "#a8e6b4"
+active           = "#ff3b5c"
+scale-with-font  = true
+size-horizontal  = 32
+size-vertical    = 46
