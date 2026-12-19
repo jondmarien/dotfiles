@@ -1,0 +1,7 @@
+{
+  "id": "AudioVisualizer",
+  "title": "Audio visualizer",
+  "description": "An animation that moves with the sound playing",
+  "version": 1,
+  "released": "2026-11-21"
+}

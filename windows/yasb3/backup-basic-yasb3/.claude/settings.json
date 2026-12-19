@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "anti-slop-code@kubosho-skills": true,
+    "pr-description@kubosho-skills": true,
+    "andrej-karpathy-skills@karpathy-skills": true
+  }
+}

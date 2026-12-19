@@ -1,0 +1,247 @@
+# ilya on YASB 3
+
+A port of `windows/yasb/ilya` (YASB 2.0.9) to YASB 3.0.0 Dev, with two looks on the same widgets:
+
+- **ilya**: your V2 bar, with islands, pills, rings, usage colours and the gradient visualizer.
+- **darknet**: your Omarchy darknet bar. It's one flat bar split by accent ticks, with a `user@host:~$` prompt, the
+  odometer clock, `0x` workspaces with a sliding glowing block, and CPU, memory, GPU and network sparklines.
+
+It runs in YASB 3. Both looks were loaded in `C:\Users\nucle\.config\yasb` and the bar logged no QML errors.
+
+| Look | Real YASB 3 render |
+| --- | --- |
+| ilya | [screenshots/v3-ilya.png](screenshots/v3-ilya.png) |
+| ilya, on screen over the wallpaper (first build, before the Weather glyphs) | [screenshots/v3-ilya-on-screen.png](screenshots/v3-ilya-on-screen.png) |
+| darknet | [screenshots/v3-darknet.png](screenshots/v3-darknet.png) |
+| Your V2 bar | skipped; see [The V2 screenshot](#the-v2-screenshot) |
+
+`v3-ilya.png` and `v3-darknet.png` are the bar windows rendered with Windows' `PrintWindow`, taken while the
+screen was off. They show the bar's own pixels, so what's see-through, such as the rail around ilya's islands, comes
+out black instead of blurred wallpaper. `v3-ilya-on-screen.png` is a plain screen capture.
+
+## Switch looks
+
+In `config.yaml`, set both lines, then save:
+
+```yaml
+theme: darknet          # or ilya
+bars:
+  status-bar:
+    layout: darknet     # or ilya
+```
+
+The theme carries a `variant` value, and the widget files read it. That's how the same Clock becomes the odometer,
+and the same CPU swaps its ring for a sparkline. The layout is a separate line because ilya is an `IslandBar` and
+darknet is a flat `Bar`, and one layout file can't be both.
+
+## Is the port feasible?
+
+Yes. Most of ilya carries over, and the parts you'd notice most (islands, pills, rings, usage colours, the
+visualizer gradient, Quick Launch providers) all came back. That's without a single full copy of a YASB widget.
+
+| V2 widget on the bar | YASB 3 | Status |
+| --- | --- | --- |
+| bin | `RecycleBin` (this port's own widget, on V3's RecycleBin service) | Ported. Left-click opens the bin, middle-click empties it. |
+| update_check | `Updates` | Ported: winget only, every 60 minutes |
+| wm_controls → glazewm_workspaces | `Workspaces` (this port's own, from YASB's GlazewmWorkspaces) | Ported, on its own island |
+| quick_launch | `QuickLaunch` | Ported, all 25 providers with V2's prefixes and order |
+| window_switcher | `WindowSwitcher` | Ported: alt+w, previews |
+| media_lite | `Media` | **Changed**: no Media Lite in V3. The full Media widget shows the thumbnail, title and artist. |
+| audio_visualizer | `AudioVisualizer` | Ported, with the gradient |
+| github | `Github` | Ported |
+| clock | `Clock` | Ported. **Lost**: the alarm and timer (V2 middle and right click) and holidays. |
+| open_meteo | `Weather` | Ported, with V2's Nerd Font weather glyphs. **Lost**: the hourly rain/snow buttons and animations. |
+| pomodoro | `amnweb.pomodoro` (addon) | Ported, in the addon's own look: a ring and the accent colour, no pill |
+| claude_usage | `amnweb.claudeusage` (addon) | Ported, in the addon's own label: `Claude {five_hour}%` |
+| codex_usage | none | **Lost**: no V3 widget or addon |
+| hardware_widget → memory, cpu, gpu | `Memory`, `Cpu`, `Gpu` | Ported: labels, rings, usage colours, on one island |
+| hardware_widget → traffic | `NetworkTraffic` | Ported. **Changed**: one colour, not V2's green down and red up. |
+| hardware_widget → disk | `avodahrwx.drives` (addon) | **Changed**: one drive on the bar (C:), with all drives and their health in its popup |
+| wallpapers | `Wallpapers` | Ported: folder, split transition, portrait strip |
+| volume | `Volume` | Ported. **Changed**: the icon and level are one colour, not V2's blue icon. |
+| notes | `amnweb.notes` (addon) | **Not installed**. It's commented out in `config.yaml`. |
+| launchpad | `Launchpad` | Ported. **Rebuild**: your apps and groups (V2's `apps.json` doesn't import). |
+| bluetooth | `Bluetooth` | Ported |
+| notifications | `Notifications` | Ported |
+| control_center | `amnweb.controlcenter` (addon) | Ported, in the addon's own look |
+| power_menu | `PowerMenu` | Ported. **Changed**: V3's buttons have no Hibernate and no Cancel. |
+
+These are lost across the whole bar:
+
+- **Hover colour.** V2 coloured every widget in the Windows accent under the pointer (`.widget:hover`). V3's built-in
+  widgets have no hover colour option.
+- **Two-tone widgets.** The icon and label of a V3 widget share one `textColor`, so you lose V2's blue volume icon,
+  blue CPU icon and green/red traffic.
+- **CPU, memory and GPU clicks are swapped.** In V2, left-click toggled the label and right-click opened the menu. V3
+  is the other way round, and a settings copy can't change its mouse handling.
+- **pywal.** `inject-wal-colors.ps1` wrote CSS, and V3 has no CSS. It was already switched off. A theme can follow the
+  Windows accent with `system.accent`.
+- **Grouper's collapse button.** It was off in ilya anyway.
+
+Defined in V2 but not on its bar: `glazewm_restore` and `burpcord` are ported as `GlazewmRestore` and `Burpcord`,
+ready to add. `server_monitor`, `language`, `taskbar` and the Komorebi widgets are built into V3 (`ServerMonitor`,
+`Language`, `Taskbar`, `KomorebiWorkspaces`) if you want them. `komorebi_control` has no V3 version.
+
+## What's in this folder
+
+```text
+config.yaml                 the bar: layout, theme, widget names
+themes/ilya.qml             your V2 palette, from styles.css
+themes/darknet.qml          the Omarchy palette, from omarchy/themes/darknet
+layouts/ilya.qml            IslandBar: 4 px rail, 12 px islands (V2 style: "adaptive")
+layouts/darknet.qml         flat Bar with an accent hairline
+common/                     drawn parts the widget files share: Pill, Ring, Spark, Odometer
+widgets/<Builtin>/          settings copies of 18 YASB widgets, each with its manifest.json
+widgets/Workspaces/         GlazeWM workspaces: ilya buttons, or darknet 0x cells and sliding block
+widgets/RecycleBin/         V2's bin
+widgets/Split/              ends an island (ilya) or draws an accent tick (darknet): the Grouper stand-in
+widgets/Prompt/             darknet's user@host:~$ prompt; takes no room with ilya
+widgets/GlazewmRestore/     V2's glazewm_restore custom widget (not on the bar, as in V2)
+widgets/Burpcord/           V2's burpcord custom widget and its script (not on the bar, as in V2)
+backup-basic-yasb3/         the live config folder as it was before this port
+screenshots/                real renders of the bar
+```
+
+### How the widget files work
+
+Each `widgets/<Builtin>/<Builtin>.qml` is exactly what `yasbc addons install <Builtin>` writes. That's
+`Clock { settings { ... } }`, with every option, plus the `manifest.json` that records the widget's version. Your V2
+values are filled in, and each file says at the top what it ports. Some files also draw on the widget:
+
+- **Pills** (Clock, Github, Updates, Volume, Launchpad, Media): `Kit.Pill`, a rounded rectangle behind the widget.
+- **Rings** (Memory, Cpu, Gpu): the widget's icon is set to blank cells, and `Kit.Ring` draws in that room from the
+  widget's own `history`. The label colour comes from the theme's `usageColor()`, with V2's 25/50/90 thresholds.
+- **Gradient** (AudioVisualizer): the bars are drawn white and hidden, then used as the mask of a gradient
+  (`MultiEffect`).
+- **darknet** (Clock, Memory, Cpu, Gpu, NetworkTraffic): the same room holds `Kit.Spark`, and the clock's text is
+  covered by `Kit.Odometer`.
+
+Because these are settings copies, not `--full` copies, `yasbc addons update <Widget>` can still bring in YASB's
+changes and keep your values.
+
+## Migration checklist
+
+### Back up
+
+- [x] V2 config: `windows/yasb/ilya` is in git, and `C:\Users\nucle\.config\yasb\yasb2` is untouched.
+- [x] The basic YASB 3 setup: copied to `backup-basic-yasb3/` before anything changed. `.env`, `yasb.log` and `yasb2\`
+  were left out: `.env` holds secrets, and the other two aren't part of the setup. YASB's own backup zip is also in
+  `C:\Users\nucle\.config\yasb-backups`.
+
+To go back to the basic setup, copy `backup-basic-yasb3\config.yaml` over the live one. Then delete `themes\ilya.qml`,
+`themes\darknet.qml`, `layouts\ilya.qml`, `layouts\darknet.qml`, `common\` and this port's folders in `widgets\`, and
+run `yasbc reload`.
+
+### Install
+
+- [x] YASB 3.0.0 Dev.
+- [x] JetBrainsMono NFP, which you already use.
+- [x] Addons already installed and used: `amnweb.pomodoro`, `amnweb.claudeusage`, `amnweb.controlcenter`,
+  `avodahrwx.drives`.
+- [ ] `amnweb.notes`: run `yasbc addons install amnweb.notes`, then remove the `#` before it in `config.yaml`.
+- [ ] Optional, for drive health in the Drives popup: LibreHardwareMonitor's web server on port 8085.
+- Installed but not used: `amnweb.hwmonitor`, `amnweb.todo`, `avodahrwx.displays`, `amnweb.floatingislands`,
+  `amnweb.rosepine`. `amnweb.hwmonitor` is the closest addon to your hardware Grouper: CPU, memory and GPU in one
+  widget, with network in its popup. This port keeps the three built-ins instead, so each keeps its own popup and
+  graph.
+- Don't install a config addon. It replaces the whole folder.
+
+### Deploy
+
+Copy everything except `README.md`, `backup-basic-yasb3/` and `screenshots/` into `C:\Users\nucle\.config\yasb`, then
+restart YASB:
+
+```powershell
+robocopy . "$env:USERPROFILE\.config\yasb" /E /XD backup-basic-yasb3 screenshots /XF README.md
+```
+
+```powershell
+yasbc reload
+```
+
+YASB reloads a file you save. But a file that's new while YASB runs logs `File name case mismatch` until YASB
+restarts.
+
+### Rebuild by hand
+
+- [ ] **Weather location**: open the Weather popup and set it.
+- [ ] **Launchpad**: add your apps and groups. Your V2 icons are in `windows/yasb/ilya/launchpad/icons`.
+- [ ] **GitHub**: sign in from the widget, or set `token: Environment.value("GITHUB_TOKEN")` with the token in `.env`.
+- [ ] **Claude usage label**, if you want V2's `5h% · reset`: change `label` in
+  `widgets\amnweb.claudeusage\ClaudeUsage.qml`. An addon update replaces that file, so note what you changed.
+- [ ] **Burpcord**, if you add it: put `BURP_API_KEY=...` in `.env`. Also rotate the key that's hard-coded in
+  `windows/yasb/ilya/scripts/burpcord-status.ps1`, because it's committed to this repo. This port's copy of the script
+  reads the key from `BURP_API_KEY` instead.
+- [ ] **Codex usage**: there's no widget for it. A small `Process` widget could run the Codex CLI, as `Burpcord`
+  runs its script.
+- [ ] **After each YASB update**: when YASB says a copy is out of date, it shows the stock widget until you run
+  `yasbc addons update <Widget>`, which keeps your values. This can happen often on the Dev channel. `Workspaces`,
+  `RecycleBin`, `Split`, `Prompt`, `GlazewmRestore` and `Burpcord` are this port's own, so YASB never swaps them out.
+
+## Where I disagree with the reference draft
+
+The draft's file format was right: `Clock { settings { ... } }` is exactly what `yasbc addons install` writes. Most of
+its option names exist too. These are the parts I changed:
+
+1. **No `manifest.json` in the widget copies.** YASB records a copy's version in that file. Without it, it can't tell
+   a copy is out of date, and `yasbc addons update` can't refresh it. Every copy here comes from `yasbc` with its
+   manifest.
+2. **`iconFont` set to JetBrainsMono NFP in the theme.** That font draws every widget's icons, and V3's built-in
+   glyphs are Segoe Fluent codepoints. They'd turn into other characters wherever the draft didn't override them:
+   Media's controls, Notifications' do-not-disturb, Updates' status icons, the popups. Here the theme keeps Segoe
+   Fluent, and only the widgets that use your Nerd Font glyphs set their own `iconFont`.
+3. **"Pills, rings and usage colours need full copies."** They don't. A settings copy is a normal QML object you can
+   add children to, and Cpu, Memory and Gpu expose their `history`. Pills, rings, usage colours and the gradient are
+   all drawn from settings copies. Only the workspaces got a widget of their own, and only so a YASB update can't
+   swap the darknet look out.
+4. **"Quick Launch providers didn't carry over."** They map 1:1. V3 has the same providers, with the same prefixes and
+   options. All 25 are on, in V2's order, with your VS Code (Windsurf) state path and your SSH config.
+5. **Update intervals.** The draft's seconds-to-ms conversions for GitHub (300 s) and Weather (600 s) were right. It
+   dropped winget's `interval: 60`, which V2 counted in **minutes**, so it's `packageInterval: 3600000` here. CPU,
+   memory, GPU and traffic were already in milliseconds in V2.
+6. **No groups.** The draft put the Grouper widgets inline. Here, `Split` gives wm_controls and hardware_widget an
+   island each, as close as V3 gets to V2's boxes.
+7. **`amnweb.notes` on the bar.** It isn't installed, so YASB would alert and leave it out. Here it's commented, with
+   the install line beside it.
+8. **darknet as a palette swap.** Your darknet bar is a structure: a flat bar, separator ticks, the prompt, the
+   odometer, `0x` workspaces with a sliding block, and sparklines. A recolour of ilya's islands doesn't read as
+   darknet; the first version of this port made the same mistake. Here darknet has its own layout and widget looks.
+   Its background is also 0.88 opaque, not Omarchy's 0.6, because Windows' blur lets a bright wallpaper wash out a
+   0.6 bar.
+9. **`layouts/islands.qml`.** The draft's layout reused the basic setup's file name, so copying it in overwrites your
+   current layout. This port's layouts are `ilya.qml` and `darknet.qml`.
+10. **Tight spacing.** The draft used `spacing: 4` and `padding: 6`, which would make the pills overlap. Here it's
+    14 and 10, which reproduces V2's 10 px padding and 2 px margins.
+11. **"Unclear whether Weather covers your options."** It covers the bar: V3's condition names are exactly V2's icon
+    keys, so your Nerd Font weather glyphs carry straight over.
+12. **The custom RecycleBin.** The draft drew bar text with `Text` and a hard-coded colour. YASB's rules for bar text
+    are `Label` and the theme's colours.
+13. **Mockups.** The draft's previews were drawn from CSS. The screenshots here are the real bar.
+
+## Assumptions
+
+- The bar keeps V2's values: `status-bar` on every screen, 34 px, top, `reserve_space` (V2 `windows_app_bar`),
+  `always_on_top: false`, and the backdrop blur.
+- ilya's colours are styles.css's fixed palette. The accent is `#89b4fa`, not the Windows accent, because V2 used the
+  Windows accent only for hover, which V3 can't do.
+- The left slot is three islands: [bin, updates] [workspaces] [launcher, switcher, media, visualizer]. The right slot
+  is two: [hardware] [everything else].
+- darknet's clock is 12-hour with seconds, Omarchy's default.
+- The Weather glyphs are used in both looks, because V2 showed glyphs, not pictures.
+
+## Not checked yet
+
+- **Popups and clicks.** The bar loads and draws in both looks, with no QML errors in `yasb.log`. No popup was opened
+  and no widget was clicked: Quick Launch's 25 providers, the calendar, the Drives popup and the workspace clicks
+  haven't been tried.
+- **`Burpcord` and `GlazewmRestore`** aren't on the bar, so they have never been loaded.
+- **The log.** One reload logged `RuntimeError: wrapped C/C++ object of type RecycleBinMonitor has been deleted`. It
+  came from the old bar being torn down inside YASB's RecycleBin service, not from a widget file, and the bar came back
+  normally.
+
+## The V2 screenshot
+
+Skipped on purpose. YASB 2 isn't installed any more. The newest V2 bar screenshot on disk is from January 2026, with
+an older layout. If you want one later, a real V2 shot means running YASB 2.0.9 from its MSI (`yasb-2.0.9-x64.msi`, 34.7 MB, from
+github.com/amnweb/yasb/releases/tag/v2.0.9). It would be unpacked with `msiexec /a` into a temp folder, not
+installed. Then YASB 3 stops for a moment, and V2 runs on a temp copy of `windows/yasb/ilya`.

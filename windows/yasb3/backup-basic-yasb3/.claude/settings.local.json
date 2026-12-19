@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__exa__web_search_exa",
+      "Bash(gh --version)",
+      "Bash(gh auth *)",
+      "Bash(sed -n '11,49p' /tmp/pr_body_current2.md)"
+    ]
+  }
+}

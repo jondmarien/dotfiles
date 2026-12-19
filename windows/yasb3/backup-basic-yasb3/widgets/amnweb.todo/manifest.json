@@ -1,0 +1,8 @@
+{
+  "id": "amnweb.todo",
+  "type": "widget",
+  "title": "Todo",
+  "description": "Tasks on your bar with due dates, priority and reminders, shared by every bar",
+  "version": 3,
+  "released": "2026-12-08"
+}
