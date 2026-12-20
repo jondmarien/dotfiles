@@ -1,0 +1,7 @@
+{
+  "id": "PowerMenu",
+  "title": "Power menu",
+  "description": "A power menu to lock, sign out, sleep, restart or shut down",
+  "version": 1,
+  "released": "2026-11-21"
+}

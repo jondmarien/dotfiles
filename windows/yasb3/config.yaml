@@ -1,0 +1,57 @@
+# chrono, ported from YASB 2 (windows/yasb/ilya) to YASB 3. Every option is explained at https://docs.yasb.dev/preview
+# YASB 3 can't read a V2 config: this file only lists bars and widget names. Each widget's options and look are in
+# widgets\<Name>\<Name>.qml, the colours and fonts in themes\, the bar's shape in layouts\rail-islands.qml.
+
+update_check: true
+# darknet (the default): the Omarchy darknet palette and widget looks. chrono: your V2 look, on the same islands.
+# Change this one line to compare.
+theme: darknet
+bars:
+  status-bar:
+    layout: rail-islands      # layouts\rail-islands.qml: islands on a rail, for both themes
+    screens:
+      - '*'
+    edge: top
+    thickness: 34             # V2 dimensions.height
+    reserve_space: true       # V2 windows_app_bar: true
+    always_on_top: false      # V2 always_on_top: false
+    auto_hide: never
+    backdrop: true            # V2 blur_effect.enabled: true
+    widgets:
+      left:
+        - RecycleBin          # V2 bin; a widget of this port's own on V3's RecycleBin service
+        - Updates             # V2 update_check
+        - Split               # V2 wm_controls Grouper: the workspaces get an island of their own
+        - Workspaces          # V2 glazewm_workspaces; this port's own, with the darknet 0x look
+        - Split
+        - Prompt              # darknet only: user@host:~$ <active window>; takes no room with chrono
+        - QuickLaunch
+        - WindowSwitcher
+        - Media               # V2 media_lite: no Media Lite in V3, the full Media widget instead
+        - AudioVisualizer
+      center:
+        - Github
+        - amnweb.todo         # addon, installed: your to-do list
+        - Clock
+        - Weather             # V2 open_meteo
+        - amnweb.pomodoro     # addon, installed
+        - Claude              # the amnweb.claudeusage addon (installed), its % bold and coloured by use
+        # codex_usage: no V3 widget or addon
+      right:
+        - Memory              # V2 hardware_widget Grouper: memory, cpu, gpu, traffic and disk, on one island
+        - Cpu
+        - Gpu
+        - NetworkTraffic      # V2 traffic
+        - avodahrwx.drives    # addon, installed; stands in for V2 disk
+        - Split
+        - Wallpapers
+        - Volume
+        - amnweb.notes        # addon, installed
+        - Launchpad
+        - Bluetooth
+        - Notifications
+        - amnweb.controlcenter  # addon, installed
+        - avodahrwx.prefs     # addon, installed: one settings panel for the addons that support it, such as Drives
+        - amnweb.orbit        # addon, installed: the power menu, a ring of orbs you hold to run. widgets\PowerMenu is
+                              # the ported built-in, kept to swap back
+        # Defined in V2 but not on its bar, ported and ready to add: GlazewmRestore, Burpcord

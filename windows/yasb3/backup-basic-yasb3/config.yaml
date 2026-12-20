@@ -1,0 +1,43 @@
+# YASB's configuration. Every option is explained at https://docs.yasb.dev/preview
+
+update_check: true
+theme: yasb
+bars:
+  yasb-bar:
+    layout: islands
+    screens:
+      - '*'
+    edge: top
+    thickness: 40
+    always_on_top: true
+    hide_on_fullscreen: true
+    auto_hide: never
+    reserve_space: true
+    backdrop: true
+    widgets:
+      left:
+        - ActiveWindow
+        - Updates
+        - GlazewmWorkspaces
+        - WindowsDesktops
+        - Launchpad
+        - QuickLaunch
+        - AudioVisualizer
+        - Media
+      center:
+        - Clock
+        - Weather
+        - Github
+        - Wallpapers
+        - Obs
+      right:
+        - Systray
+        - Memory
+        - Cpu
+        - Gpu
+        - NetworkTraffic
+        - Network
+        - Bluetooth
+        - Volume
+        - Notifications
+        - PowerMenu
