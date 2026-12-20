@@ -97,6 +97,7 @@ widgets/GlazewmRestore/     V2's glazewm_restore custom widget (not on the bar, 
 widgets/Burpcord/           V2's burpcord custom widget and its script (not on the bar, as in V2)
 backup-basic-yasb3/         the live config folder as it was before this port
 screenshots/                real renders of the bar
+update-widgets.ps1          updates the widget copies after a YASB update and keeps their imports
 ```
 
 ### How the widget files work
@@ -115,8 +116,10 @@ values are filled in, and each file says at the top what it ports. Some files al
 `widgets/Claude` works the same way on an addon: it uses `amnweb.claudeusage` as it is, reads the % out of its
 label, and sets the label's colour and weight.
 
-Because these are settings copies, not `--full` copies, `yasbc addons update <Widget>` can still bring in YASB's
-changes and keep your values.
+Because these are settings copies, not `--full` copies, `yasbc addons update` can still bring in YASB's changes and
+keep your values. Run it through `update-widgets.ps1`, which puts back the imports `yasbc` drops. Settings that `yasbc`
+doesn't write itself, such as the bold readouts, sit outside the `settings` block (`settings.font.weight`) so an update
+keeps them.
 
 ## Migration checklist
 
@@ -147,11 +150,11 @@ run `yasbc reload`.
 
 ### Deploy
 
-Copy everything except `README.md`, `backup-basic-yasb3/` and `screenshots/` into `C:\Users\nucle\.config\yasb`, then
-restart YASB:
+Copy everything except `README.md`, `update-widgets.ps1`, `backup-basic-yasb3/` and `screenshots/` into
+`C:\Users\nucle\.config\yasb`, then restart YASB:
 
 ```powershell
-robocopy . "$env:USERPROFILE\.config\yasb" /E /XD backup-basic-yasb3 screenshots /XF README.md
+robocopy . "$env:USERPROFILE\.config\yasb" /E /XD backup-basic-yasb3 screenshots /XF README.md update-widgets.ps1
 ```
 
 ```powershell
@@ -174,9 +177,14 @@ restarts.
   reads the key from `BURP_API_KEY` instead.
 - [ ] **Codex usage**: there's no widget for it. A small `Process` widget could run the Codex CLI, as `Burpcord`
   runs its script.
-- [ ] **After each YASB update**: when YASB says a copy is out of date, it shows the stock widget until you run
-  `yasbc addons update <Widget>`, which keeps your values. This can happen often on the Dev channel. `Workspaces`,
-  `RecycleBin`, `Split`, `Prompt`, `GlazewmRestore` and `Burpcord` are this port's own, so YASB never swaps them out.
+- [ ] **After each YASB update**: when YASB says a copy is out of date, it shows the stock widget until the copy is
+  updated. This can happen often on the Dev channel. Run `.\update-widgets.ps1`, not `yasbc addons update <Widget>`
+  on its own. `yasbc` keeps your values, but rewrites each copy's header to `import Yasb.Widgets` alone. That drops
+  the imports the pills, rings, sparklines and gradient need, so YASB would skip those widgets. The script runs
+  `yasbc addons update` on every copy of a YASB widget, then puts each copy's own header back. Run it on the live
+  folder (the default), then copy the changed `widgets\` folders back here, or run it here with
+  `-ConfigDir <this folder>`. `Workspaces`, `RecycleBin`, `Split`, `Prompt`, `Claude`, `GlazewmRestore` and
+  `Burpcord` are this port's own, so YASB never swaps them out.
 
 ## Where I disagree with the reference draft
 

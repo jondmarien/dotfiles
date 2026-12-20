@@ -65,7 +65,7 @@ QuickLaunch {
             enabled: true
             prefix: "/"
             priority: 8
-            options: ({ backend: "disk", show_path: true, show_preview: false })
+            options: ({ backend: "auto", show_path: true, show_preview: false })
         }
         githubNotifications {
             enabled: true

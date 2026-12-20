@@ -11,9 +11,10 @@ Cpu {
     readonly property real usage: history.length ? history[history.length - 1] : 0
     readonly property color usageColor: theme.usageColor ? theme.usageColor(usage) : theme.colors.text
     readonly property string sparkName: "CPU"
+    // The readout in bold; set here, not in settings, so yasbc addons update keeps it
+    settings.font.weight: Font.Bold
 
     settings {
-        font.weight: Font.Bold
         // Label placeholders: {info[percent][total]} and {info[percent][core]} (every core, space-separated) in %,
         // {info[freq][current]} and {info[freq][max]} (base) in MHz, {info[cores][physical]} {info[cores][total]}.
         // :.2f after a name gives two decimals, as {info[freq][current]:.2f}. Right-click shows the alternate label.

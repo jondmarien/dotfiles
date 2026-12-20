@@ -11,9 +11,10 @@ Gpu {
     readonly property real usage: history.length ? history[history.length - 1] : 0
     readonly property color usageColor: theme.usageColor ? theme.usageColor(usage) : theme.colors.text
     readonly property string sparkName: "GPU"
+    // The readout in bold; set here, not in settings, so yasbc addons update keeps it
+    settings.font.weight: Font.Bold
 
     settings {
-        font.weight: Font.Bold
         // Label placeholders: {info[utilization]} in %, sizes such as 8.0G: {info[mem_used]} {info[mem_free]}
         // {info[mem_total]} {info[mem_shared_used]} {info[mem_shared_total]}, {info[temp]} in °C, {info[fan_speed]} in %,
         // {info[power_draw]} in W, {info[name]} and {info[index]}. :.0f after a name sets the decimals, as
