@@ -3,9 +3,9 @@
 # widgets\<Name>\<Name>.qml, the colours and fonts in themes\, the bar's shape in layouts\rail-islands.qml.
 
 update_check: true
-# chrono: your V2 look. darknet: the Omarchy darknet palette and widget looks on the same islands.
+# darknet (the default): the Omarchy darknet palette and widget looks. chrono: your V2 look, on the same islands.
 # Change this one line to compare.
-theme: chrono
+theme: darknet
 bars:
   status-bar:
     layout: rail-islands      # layouts\rail-islands.qml: islands on a rail, for both themes
@@ -45,10 +45,11 @@ bars:
         - Split
         - Wallpapers
         - Volume
-        # - amnweb.notes      # addon, not installed: yasbc addons install amnweb.notes, then remove the #
+        - amnweb.notes        # addon, installed
         - Launchpad
         - Bluetooth
         - Notifications
         - amnweb.controlcenter  # addon, installed
+        - avodahrwx.prefs     # addon, installed: one settings panel for the addons that support it, such as Drives
         - PowerMenu
         # Defined in V2 but not on its bar, ported and ready to add: GlazewmRestore, Burpcord

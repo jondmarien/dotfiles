@@ -22,7 +22,7 @@ Both are screen captures of the top of the main screen, over the wallpaper.
 
 ## Switch looks
 
-In `config.yaml`, change one line, then save:
+`config.yaml` starts on darknet. To switch, change one line, then save:
 
 ```yaml
 theme: darknet          # or chrono
@@ -56,7 +56,7 @@ visualizer gradient, Quick Launch providers) all came back. That's without a sin
 | hardware_widget → disk | `avodahrwx.drives` (addon) | **Changed**: one drive on the bar (C:), with all drives and their health in its popup |
 | wallpapers | `Wallpapers` | Ported: folder, split transition, portrait strip |
 | volume | `Volume` | Ported. **Changed**: the icon and level are one colour, not V2's blue icon. |
-| notes | `amnweb.notes` (addon) | **Not installed**. It's commented out in `config.yaml`. |
+| notes | `amnweb.notes` (addon) | Ported, in the addon's own look |
 | launchpad | `Launchpad` | Ported. **Rebuild**: your apps and groups (V2's `apps.json` doesn't import). |
 | bluetooth | `Bluetooth` | Ported |
 | notifications | `Notifications` | Ported |
@@ -140,7 +140,9 @@ run `yasbc reload`.
 - [x] JetBrainsMono NFP, which you already use.
 - [x] Addons already installed and used: `amnweb.pomodoro`, `amnweb.claudeusage`, `amnweb.controlcenter`,
   `avodahrwx.drives`.
-- [ ] `amnweb.notes`: run `yasbc addons install amnweb.notes`, then remove the `#` before it in `config.yaml`.
+- [x] `amnweb.notes`, installed with `yasbc addons install amnweb.notes` and on the bar.
+- [x] `avodahrwx.prefs`, installed and on the bar before PowerMenu. It's new in V3, not a V2 widget: a button that
+  opens one settings panel for the addons that support it, such as `avodahrwx.drives`.
 - [ ] Optional, for drive health in the Drives popup: LibreHardwareMonitor's web server on port 8085.
 - Installed but not used: `amnweb.hwmonitor`, `amnweb.todo`, `avodahrwx.displays`, `amnweb.floatingislands`,
   `amnweb.rosepine`. `amnweb.hwmonitor` is the closest addon to your hardware Grouper: CPU, memory and GPU in one
@@ -209,8 +211,8 @@ its option names exist too. These are the parts I changed:
    memory, GPU and traffic were already in milliseconds in V2.
 6. **No groups.** The draft put the Grouper widgets inline. Here, `Split` gives wm_controls and hardware_widget an
    island each, as close as V3 gets to V2's boxes.
-7. **`amnweb.notes` on the bar.** It isn't installed, so YASB would alert and leave it out. Here it's commented, with
-   the install line beside it.
+7. **`amnweb.notes` on the bar.** It wasn't installed then, so YASB would have alerted and left it out. It's on the
+   bar now that you've installed it.
 8. **darknet as a palette swap.** Your darknet look is also in its widgets: the prompt, the `0x` workspaces with a
    sliding block, and the sparklines. A recolour alone doesn't read as darknet; the first version of this port made
    the same mistake. Its background is also 0.88 opaque, not Omarchy's 0.6, because Windows' blur lets a bright
