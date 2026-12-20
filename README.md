@@ -427,18 +427,6 @@ BREAKING CHANGE: Ctrl+Shift arrow keys now reserved for pane navigation"
 
 </details>
 
-<details>
-<summary><h2>Security Notes</h2></summary>
-
-**API Keys and Tokens**: Several configuration files contain hardcoded credentials:
-- YASB weather API key
-- OBS WebSocket password
-- GitHub token (currently empty)
-
-Consider using environment variables for sensitive data in production setups.
-
-</details>
-
 ---
 
 ## License

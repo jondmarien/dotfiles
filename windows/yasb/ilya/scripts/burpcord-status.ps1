@@ -5,7 +5,7 @@
 
 param(
     [string]$BurpApiUrl = "http://127.0.0.1:1339",
-    [string]$ApiKey     = "REDACTED_BURP"   # Set your Burp REST API key here if required
+    [string]$ApiKey     = $env:BURP_API_KEY   # The key comes from the BURP_API_KEY environment variable, never this file
 )
 
 $headers = @{ "Content-Type" = "application/json" }

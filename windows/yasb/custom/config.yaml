@@ -357,7 +357,7 @@ widgets:
       connection:
         host: "192.168.2.38"
         port: 4455
-        password: "REDACTED_OBS"
+        password: "$env:YASB_OBS_PASSWORD"
       icons:
         recording: "\ueba7"
         stopped: "\ueba5"
@@ -670,7 +670,7 @@ widgets:
       # NEW v1.8.5: Added {chance_of_rain} and {chance_of_snow} placeholders
       label: "<span>{icon}</span> {conditions} {temp}"
       label_alt: "{location}: {conditions}, Min {min_temp}, Max {max_temp}, Humidity {humidity}, Rain {chance_of_rain}%, Snow {chance_of_snow}%"
-      api_key: 'REDACTED_WEATHER'
+      api_key: "$env:YASB_WEATHER_API_KEY"
       update_interval: 600 #Update interval in seconds, Min 600
       hide_decimal: true
       location: "Mississauga, ON"
