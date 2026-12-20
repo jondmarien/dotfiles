@@ -3,7 +3,7 @@ import Yasb.Widgets
 import "../../common" as Kit
 
 // YASB's NetworkTraffic with its settings; change any value here
-// Port: ilya's traffic: down and up speed in bytes, every 5 s; darknet: a sparkline of both
+// Port: chrono's traffic: down and up speed in bytes, every 5 s; darknet: a sparkline of both
 NetworkTraffic {
     id: root
     readonly property bool darknet: theme.variant === "darknet"

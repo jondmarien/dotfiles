@@ -2,7 +2,7 @@ import QtQuick
 import Yasb.Widgets
 
 // YASB's Weather with its settings; change any value here
-// Port: ilya's open_meteo: metric, no decimals, every 600 s (V2 seconds), 12-hour times
+// Port: chrono's open_meteo: metric, no decimals, every 600 s (V2 seconds), 12-hour times
 Weather {
     settings {
         // Widgets with the same id show the same saved place; give a widget its own id for another place

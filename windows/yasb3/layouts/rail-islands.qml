@@ -1,6 +1,6 @@
 import Yasb.Bar
 
-// ilya's V2 bar (style: "adaptive", .yasb-bar.adaptive in styles.css): a rail along the top with the widget groups
+// chrono's V2 bar (style: "adaptive", .yasb-bar.adaptive in styles.css): a rail along the top with the widget groups
 // on islands. Split widgets in config.yaml start a new island, the way V2's Grouper boxed wm_controls and
 // hardware_widget. Both themes use it; the colours come from the theme.
 IslandBar {

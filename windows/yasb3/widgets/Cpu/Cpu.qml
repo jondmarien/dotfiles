@@ -3,7 +3,7 @@ import Yasb.Widgets
 import "../../common" as Kit
 
 // YASB's Cpu with its settings; change any value here
-// Port: ilya's cpu: label CPU, a ring, the label coloured by usage
+// Port: chrono's cpu: label CPU, a ring, the label coloured by usage
 Cpu {
     id: root
     readonly property bool darknet: theme.variant === "darknet"
@@ -70,7 +70,7 @@ Cpu {
         valueFont.weight: 700
     }
 
-    // The ring (ilya) or sparkline (darknet) is drawn over the icon, which is blank cells kept as its room
+    // The ring (chrono) or sparkline (darknet) is drawn over the icon, which is blank cells kept as its room
     Kit.Ring {
         visible: !root.darknet
         x: 1

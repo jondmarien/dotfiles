@@ -6,7 +6,7 @@ import Yasb
 import Yasb.Bar
 import Yasb.Themes
 
-// ilya's bin (V2 RecycleBinWidget): an icon, empty or full, and the bin's size. Left-click opens the bin,
+// chrono's bin (V2 RecycleBinWidget): an icon, empty or full, and the bin's size. Left-click opens the bin,
 // middle-click empties it, after Windows asks to confirm. YASB 3 has the RecycleBin service but no widget for it.
 Item {
     id: root

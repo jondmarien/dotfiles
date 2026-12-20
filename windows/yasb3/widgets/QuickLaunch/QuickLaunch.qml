@@ -2,7 +2,7 @@ import QtQuick
 import Yasb.Widgets
 
 // YASB's QuickLaunch with its settings; change any value here
-// Port: ilya's quick_launch: all 25 V2 providers, with V2's prefixes and order
+// Port: chrono's quick_launch: all 25 V2 providers, with V2's prefixes and order
 QuickLaunch {
     settings {
         // Hotkey that opens the launcher, such as "alt+space"

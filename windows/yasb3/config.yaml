@@ -1,11 +1,11 @@
-# ilya, ported from YASB 2 (windows/yasb/ilya) to YASB 3. Every option is explained at https://docs.yasb.dev/preview
+# chrono, ported from YASB 2 (windows/yasb/ilya) to YASB 3. Every option is explained at https://docs.yasb.dev/preview
 # YASB 3 can't read a V2 config: this file only lists bars and widget names. Each widget's options and look are in
 # widgets\<Name>\<Name>.qml, the colours and fonts in themes\, the bar's shape in layouts\rail-islands.qml.
 
 update_check: true
-# ilya: your V2 look. darknet: the Omarchy darknet palette and widget looks on the same islands.
+# chrono: your V2 look. darknet: the Omarchy darknet palette and widget looks on the same islands.
 # Change this one line to compare.
-theme: ilya
+theme: chrono
 bars:
   status-bar:
     layout: rail-islands      # layouts\rail-islands.qml: islands on a rail, for both themes
@@ -24,7 +24,7 @@ bars:
         - Split               # V2 wm_controls Grouper: the workspaces get an island of their own
         - Workspaces          # V2 glazewm_workspaces; this port's own, with the darknet 0x look
         - Split
-        - Prompt              # darknet only: user@host:~$ <active window>; takes no room with ilya
+        - Prompt              # darknet only: user@host:~$ <active window>; takes no room with chrono
         - QuickLaunch
         - WindowSwitcher
         - Media               # V2 media_lite: no Media Lite in V3, the full Media widget instead

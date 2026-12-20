@@ -2,7 +2,7 @@ import QtQuick
 import Yasb.Widgets
 
 // YASB's PowerMenu with its settings; change any value here
-// Port: ilya's power_menu: with your user and the uptime
+// Port: chrono's power_menu: with your user and the uptime
 PowerMenu {
     settings {
         // The glyph on the bar, drawn in iconFont and the text colour

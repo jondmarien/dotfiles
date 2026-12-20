@@ -3,7 +3,7 @@ import Yasb.Widgets
 import "../../common" as Kit
 
 // YASB's Launchpad with its settings; change any value here
-// Port: ilya's launchpad
+// Port: chrono's launchpad
 Launchpad {
     id: root
 

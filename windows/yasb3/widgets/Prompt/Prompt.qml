@@ -6,7 +6,7 @@ import Yasb.Bar
 import Yasb.Themes
 
 // Omarchy's darknet.prompt: `user@host:~$ <active window>`, the title typed out on each focus change, and a blinking
-// block cursor. Shows only with theme: darknet; with ilya it takes no room.
+// block cursor. Shows only with theme: darknet; with chrono it takes no room.
 Item {
     id: root
 

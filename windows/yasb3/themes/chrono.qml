@@ -1,10 +1,10 @@
 import QtQuick
 import Yasb.Themes
 
-// ilya: the look of windows/yasb/ilya (YASB 2) in YASB 3. Colours come from ilya's styles.css, which hard-codes a
+// chrono: the look of windows/yasb/ilya (YASB 2) in YASB 3. Colours come from chrono's styles.css, which hard-codes a
 // Catppuccin Mocha style palette; the V2 hover colour came from the Windows accent (yasb_colors.css).
 // The properties and function after the four groups are this port's own: the widget copies in widgets\
-// read them, so the same widgets draw the ilya or the darknet look from the theme alone.
+// read them, so the same widgets draw the chrono or the darknet look from the theme alone.
 Theme {
     colors {
         text: "#ffffff"                                 // styles.css * { color: #ffffff }
@@ -51,7 +51,7 @@ Theme {
         gap: 6                                          // offset_top: 6
         openDuration: 180
         closeDuration: 140
-        font.family: "Segoe UI"                         // ilya's popups used Segoe UI
+        font.family: "Segoe UI"                         // chrono's popups used Segoe UI
         iconFont.family: "Segoe Fluent Icons"
     }
 
@@ -65,7 +65,7 @@ Theme {
     }
 
     // This port's own values
-    property string variant: "ilya"
+    property string variant: "chrono"
     // The small bordered pill V2 drew around the clock, volume, launchpad, github, updates and media
     property color pill: Qt.alpha("#14141e", 0.5)
     property color pillBorder: Qt.alpha("#89b4fa", 0.16)

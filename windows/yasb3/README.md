@@ -1,8 +1,8 @@
-# ilya on YASB 3
+# chrono on YASB 3
 
 A port of `windows/yasb/ilya` (YASB 2.0.9) to YASB 3.0.0 Dev, with two looks on the same widgets:
 
-- **ilya**: your V2 bar, with islands, pills, rings, usage colours and the gradient visualizer.
+- **chrono**: your V2 bar, with islands, pills, rings, usage colours and the gradient visualizer.
 - **darknet**: your Omarchy darknet colours and widget looks, on the same rounded islands. It has a `user@host:~$`
   prompt, Omarchy's `[ ddd h:mm:ss AP ]` console clock, `0x` workspaces with a sliding glowing block, and CPU,
   memory, GPU and network sparklines.
@@ -14,7 +14,7 @@ It runs in YASB 3. Both looks were loaded in `C:\Users\nucle\.config\yasb` and t
 
 | Look | Real YASB 3 render |
 | --- | --- |
-| ilya | [screenshots/v3-ilya.png](screenshots/v3-ilya.png) |
+| chrono | [screenshots/v3-chrono.png](screenshots/v3-chrono.png) |
 | darknet | [screenshots/v3-darknet.png](screenshots/v3-darknet.png) |
 | Your V2 bar | skipped; see [The V2 screenshot](#the-v2-screenshot) |
 
@@ -25,7 +25,7 @@ Both are screen captures of the top of the main screen, over the wallpaper.
 In `config.yaml`, change one line, then save:
 
 ```yaml
-theme: darknet          # or ilya
+theme: darknet          # or chrono
 ```
 
 The theme carries a `variant` value, and the widget files read it. That's how the same Clock changes its format and
@@ -33,7 +33,7 @@ the same CPU swaps its ring for a sparkline. Both looks use `layouts/rail-island
 
 ## Is the port feasible?
 
-Yes. Most of ilya carries over, and the parts you'd notice most (islands, pills, rings, usage colours, the
+Yes. Most of chrono carries over, and the parts you'd notice most (islands, pills, rings, usage colours, the
 visualizer gradient, Quick Launch providers) all came back. That's without a single full copy of a YASB widget.
 
 | V2 widget on the bar | YASB 3 | Status |
@@ -73,7 +73,7 @@ These are lost across the whole bar:
   is the other way round, and a settings copy can't change its mouse handling.
 - **pywal.** `inject-wal-colors.ps1` wrote CSS, and V3 has no CSS. It was already switched off. A theme can follow the
   Windows accent with `system.accent`.
-- **Grouper's collapse button.** It was off in ilya anyway.
+- **Grouper's collapse button.** It was off in chrono anyway.
 
 Defined in V2 but not on its bar: `glazewm_restore` and `burpcord` are ported as `GlazewmRestore` and `Burpcord`,
 ready to add. `server_monitor`, `language`, `taskbar` and the Komorebi widgets are built into V3 (`ServerMonitor`,
@@ -83,16 +83,16 @@ ready to add. `server_monitor`, `language`, `taskbar` and the Komorebi widgets a
 
 ```text
 config.yaml                 the bar: layout, theme, widget names
-themes/ilya.qml             your V2 palette, from styles.css
+themes/chrono.qml             your V2 palette, from styles.css
 themes/darknet.qml          the Omarchy palette, from omarchy/themes/darknet
 layouts/rail-islands.qml    IslandBar: 4 px rail, 12 px islands (V2 style: "adaptive"), for both themes
 common/                     drawn parts the widget files share: Pill, Ring, Spark
 widgets/<Builtin>/          settings copies of 18 YASB widgets, each with its manifest.json
-widgets/Workspaces/         GlazeWM workspaces: ilya buttons, or darknet 0x cells and sliding block
+widgets/Workspaces/         GlazeWM workspaces: chrono buttons, or darknet 0x cells and sliding block
 widgets/RecycleBin/         V2's bin
 widgets/Split/              ends one island and starts the next: the Grouper stand-in
 widgets/Claude/             the amnweb.claudeusage addon with its % bold and coloured by use
-widgets/Prompt/             darknet's user@host:~$ prompt; takes no room with ilya
+widgets/Prompt/             darknet's user@host:~$ prompt; takes no room with chrono
 widgets/GlazewmRestore/     V2's glazewm_restore custom widget (not on the bar, as in V2)
 widgets/Burpcord/           V2's burpcord custom widget and its script (not on the bar, as in V2)
 backup-basic-yasb3/         the live config folder as it was before this port
@@ -127,7 +127,7 @@ changes and keep your values.
   were left out: `.env` holds secrets, and the other two aren't part of the setup. YASB's own backup zip is also in
   `C:\Users\nucle\.config\yasb-backups`.
 
-To go back to the basic setup, copy `backup-basic-yasb3\config.yaml` over the live one. Then delete `themes\ilya.qml`,
+To go back to the basic setup, copy `backup-basic-yasb3\config.yaml` over the live one. Then delete `themes\chrono.qml`,
 `themes\darknet.qml`, `layouts\rail-islands.qml`, `common\` and this port's folders in `widgets\`, and
 run `yasbc reload`.
 
@@ -221,12 +221,12 @@ its option names exist too. These are the parts I changed:
 
 - The bar keeps V2's values: `status-bar` on every screen, 34 px, top, `reserve_space` (V2 `windows_app_bar`),
   `always_on_top: false`, and the backdrop blur.
-- ilya's colours are styles.css's fixed palette. The accent is `#89b4fa`, not the Windows accent, because V2 used the
+- chrono's colours are styles.css's fixed palette. The accent is `#89b4fa`, not the Windows accent, because V2 used the
   Windows accent only for hover, which V3 can't do.
 - The left slot is three islands: [bin, updates] [workspaces] [launcher, switcher, media, visualizer]. The right slot
   is two: [hardware] [everything else].
 - darknet's clock uses the format from your Omarchy console layout, `[ ddd h:mm:ss AP ]`, in place of the odometer.
-- darknet uses the same rounded islands as ilya, and rounded popups and menus, as you asked.
+- darknet uses the same rounded islands as chrono, and rounded popups and menus, as you asked.
 - The Weather glyphs are used in both looks, because V2 showed glyphs, not pictures.
 
 ## Not checked yet

@@ -3,7 +3,7 @@ import Yasb.Widgets
 import "../../common" as Kit
 
 // YASB's Memory with its settings; change any value here
-// Port: ilya's memory: used/total, a ring, the label coloured by usage (thresholds 25/50/90)
+// Port: chrono's memory: used/total, a ring, the label coloured by usage (thresholds 25/50/90)
 Memory {
     id: root
     readonly property bool darknet: theme.variant === "darknet"
@@ -69,7 +69,7 @@ Memory {
         valueFont.weight: 700
     }
 
-    // The ring (ilya) or sparkline (darknet) is drawn over the icon, which is blank cells kept as its room
+    // The ring (chrono) or sparkline (darknet) is drawn over the icon, which is blank cells kept as its room
     Kit.Ring {
         visible: !root.darknet
         x: 1

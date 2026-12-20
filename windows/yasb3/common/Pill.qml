@@ -1,6 +1,6 @@
 import QtQuick
 
-// The small bordered pill ilya's V2 CSS drew around single widgets (clock, volume, launchpad, github, updates,
+// The small bordered pill chrono's V2 CSS drew around single widgets (clock, volume, launchpad, github, updates,
 // media). Put it inside a copy of a widget: it sits behind the widget and reaches `inset` past its sides, into the
 // layout's spacing. Its colours come from the theme's pill values; a theme without them draws nothing.
 Rectangle {

@@ -3,7 +3,7 @@ import Yasb.Widgets
 import "../../common" as Kit
 
 // YASB's Github with its settings; change any value here
-// Port: ilya's github: every 300 s (V2 seconds), up to 30
+// Port: chrono's github: every 300 s (V2 seconds), up to 30
 Github {
     id: root
 

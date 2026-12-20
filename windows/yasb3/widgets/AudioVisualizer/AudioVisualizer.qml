@@ -3,7 +3,7 @@ import QtQuick.Effects
 import Yasb.Widgets
 
 // YASB's AudioVisualizer with its settings; change any value here
-// Port: ilya's audio_visualizer, with V2's gradient fill
+// Port: chrono's audio_visualizer, with V2's gradient fill
 AudioVisualizer {
     id: root
     // The theme's colours, bottom to top; the theme's text colour without them

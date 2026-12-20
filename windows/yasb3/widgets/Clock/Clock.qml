@@ -3,7 +3,7 @@ import Yasb.Widgets
 import "../../common" as Kit
 
 // YASB's Clock with its settings; change any value here
-// Port: ilya's clock: {%a, %d %b - %I:%M %p}; darknet: Omarchy's console clock, [ ddd h:mm:ss AP ]
+// Port: chrono's clock: {%a, %d %b - %I:%M %p}; darknet: Omarchy's console clock, [ ddd h:mm:ss AP ]
 Clock {
     id: root
     readonly property bool darknet: theme.variant === "darknet"

@@ -2,7 +2,7 @@ import QtQuick
 import Yasb.Themes
 
 // darknet: the Omarchy palette from omarchy/themes/darknet (colors.toml, shell.bar.toml) on the same widgets.
-// Rounded like ilya, green-on-black text, purple accent. Set theme: darknet in config.yaml to switch.
+// Rounded like chrono, green-on-black text, purple accent. Set theme: darknet in config.yaml to switch.
 Theme {
     colors {
         text: "#a8e6b4"                                 // foreground
@@ -70,7 +70,7 @@ Theme {
     property color ringColor: "#b14bff"
     property color ringTrack: "#2a1645"
 
-    // Readouts and sparklines from green to red as load rises, at ilya's 25/50/90 thresholds
+    // Readouts and sparklines from green to red as load rises, at chrono's 25/50/90 thresholds
     function usageColor(percent: real): color {
         if (percent <= 25) return "#00ff41"     // green
         if (percent <= 50) return "#ffd25a"     // bright_yellow

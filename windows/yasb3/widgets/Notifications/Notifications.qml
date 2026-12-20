@@ -2,7 +2,7 @@ import QtQuick
 import Yasb.Widgets
 
 // YASB's Notifications with its settings; change any value here
-// Port: ilya's notifications: hidden when empty
+// Port: chrono's notifications: hidden when empty
 Notifications {
     settings {
         hideEmpty: true

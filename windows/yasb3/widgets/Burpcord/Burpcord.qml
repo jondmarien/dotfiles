@@ -7,7 +7,7 @@ import Yasb.Bar
 import Yasb.Themes
 import "../../common" as Kit
 
-// ilya's burpcord (V2 CustomWidget): Burp Suite's activity from burpcord-status.ps1, every 8 s. Left-click shows
+// chrono's burpcord (V2 CustomWidget): Burp Suite's activity from burpcord-status.ps1, every 8 s. Left-click shows
 // the detail and state instead. Burp's REST API key comes from BURP_API_KEY, in YASB's .env or Windows.
 Item {
     id: root

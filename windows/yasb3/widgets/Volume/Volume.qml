@@ -3,7 +3,7 @@ import Yasb.Widgets
 import "../../common" as Kit
 
 // YASB's Volume with its settings; change any value here
-// Port: ilya's volume: icon and level, Nerd Font icons
+// Port: chrono's volume: icon and level, Nerd Font icons
 Volume {
     id: root
 

@@ -3,7 +3,7 @@ import Yasb.Widgets
 import "../../common" as Kit
 
 // YASB's Media with its settings; change any value here
-// Port: ilya's media_lite stand-in: thumbnail, title and artist
+// Port: chrono's media_lite stand-in: thumbnail, title and artist
 Media {
     id: root
 

@@ -8,7 +8,7 @@ import Yasb.Bar
 import Yasb.Themes
 
 // GlazeWM workspaces, from YASB's GlazewmWorkspaces, in two looks picked by the theme:
-// - ilya: V2's .ws-btn buttons (styles.css): name, app icons on the shown workspace, a tinted fill when shown.
+// - chrono: V2's .ws-btn buttons (styles.css): name, app icons on the shown workspace, a tinted fill when shown.
 // - darknet: Omarchy's chrono.workspaces: 0x1, 0x2... cells, with a glowing accent block that slides to the
 //   shown workspace.
 // A widget of its own, not a copy of YASB's, so a YASB update never swaps it back to the stock look.
@@ -23,7 +23,7 @@ Item {
         property string offlineLabel: "GlazeWM Offline"
         property bool enableScrollSwitching: true
         property bool reverseScrollDirection: false
-        // ilya: app icons on the shown and focused workspace, 14 px, at most 4, one per app
+        // chrono: app icons on the shown and focused workspace, 14 px, at most 4, one per app
         property bool iconsPopulated: false
         property bool iconsActive: true
         property int iconSize: 14
@@ -134,7 +134,7 @@ Item {
                 width: root.darknet ? root.cellWidth : Math.max(26, content.implicitWidth + 16)
                 height: Math.max(0, Math.min(root.bar.height - 10, 22))
 
-                // ilya's button fill
+                // chrono's button fill
                 Rectangle {
                     anchors.fill: parent
                     visible: !root.darknet

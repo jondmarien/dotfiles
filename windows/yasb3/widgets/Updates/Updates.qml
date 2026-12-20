@@ -3,7 +3,7 @@ import Yasb.Widgets
 import "../../common" as Kit
 
 // YASB's Updates with its settings; change any value here
-// Port: ilya's update_check: winget only, checked every 60 minutes (V2's interval was in minutes)
+// Port: chrono's update_check: winget only, checked every 60 minutes (V2's interval was in minutes)
 Updates {
     id: root
 

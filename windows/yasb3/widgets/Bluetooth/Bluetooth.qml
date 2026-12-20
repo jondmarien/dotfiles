@@ -2,7 +2,7 @@ import QtQuick
 import Yasb.Widgets
 
 // YASB's Bluetooth with its settings; change any value here
-// Port: ilya's bluetooth: Nerd Font icons, dimmed when off
+// Port: chrono's bluetooth: Nerd Font icons, dimmed when off
 Bluetooth {
     settings {
         // Label placeholders: {device_name} and {device_count}; empty shows only the icon

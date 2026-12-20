@@ -6,7 +6,7 @@ import Yasb
 import Yasb.Bar
 import Yasb.Themes
 
-// ilya's glazewm_restore (V2 CustomWidget): a button that runs glazewm-workspace-restore.ps1 to fix GlazeWM's
+// chrono's glazewm_restore (V2 CustomWidget): a button that runs glazewm-workspace-restore.ps1 to fix GlazeWM's
 // workspace state. Right-click shows "Fix GlazeWM" beside the icon.
 Item {
     id: root

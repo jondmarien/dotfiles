@@ -2,7 +2,7 @@ import QtQuick
 import Yasb.Widgets
 
 // YASB's Wallpapers with its settings; change any value here
-// Port: ilya's wallpapers: one folder, the split transition, a portrait strip
+// Port: chrono's wallpapers: one folder, the split transition, a portrait strip
 Wallpapers {
     settings {
         // Folders searched for wallpapers, subfolders included; empty for your Pictures folder

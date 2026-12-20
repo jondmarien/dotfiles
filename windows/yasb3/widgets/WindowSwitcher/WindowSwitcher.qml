@@ -2,7 +2,7 @@ import QtQuick
 import Yasb.Widgets
 
 // YASB's WindowSwitcher with its settings; change any value here
-// Port: ilya's window_switcher: alt+w on the screen under the pointer, with previews
+// Port: chrono's window_switcher: alt+w on the screen under the pointer, with previews
 WindowSwitcher {
     settings {
         // Hotkey that opens the switcher, such as "alt+w". With a modifier it works like Alt+Tab: hold alt and press w
