@@ -1,80 +1,62 @@
-# Windows 11 Dotfiles Configuration
+# Dotfiles
 
-A comprehensive Windows 11 desktop environment configuration featuring tiling window management, custom terminal setup, and integrated system monitoring.
+My desktop setups: a tiling Windows 11 desktop, and a hacker-console Omarchy (Arch + Hyprland) setup that shares its darknet look.
 
-## System Overview
+## Windows 11
 
-This repository contains configuration files for a fully customized Windows 11 development and daily-use environment. The setup prioritizes keyboard-driven workflow, visual consistency, and seamless integration between components.
+A keyboard-driven Windows 11 desktop: GlazeWM tiling, a YASB 3 status bar in two looks, WezTerm and a customised PowerShell 7.
+
+![darknet wallpaper](windows/yasb3/wallpapers/preview.jpg)
+
+![YASB 3 bar, darknet look](windows/yasb3/screenshots/readme-darknet.png)
 
 <details>
 <summary><strong>Core Components</strong></summary>
 
 ### Window Management
-- **GlazeWM**: Primary tiling window manager with 9 workspaces across dual monitors
-- **komorebi**: Alternative tiling window manager (identical workspace configuration)
-- **YASB**: Custom status bar with system monitoring, workspace indicators, and media controls
-- **tacky-borders**: Visual window border effects
-- **whkd**: Windows hotkey daemon for global keybindings
+- **GlazeWM**: primary tiling window manager, with 9 workspaces across two monitors
+- **komorebi**: alternative tiling window manager, with the same workspace layout, driven by **whkd** hotkeys
+- **YASB 3**: status bar with workspaces, system monitors, media, weather and quick launch, in a darknet and a chrono look
+- **tacky-borders**: borders on the focused window
 
 ### Terminal Environment
-- **WezTerm**: GPU-accelerated terminal emulator with modular Lua configuration
-- **PowerShell 7**: Primary shell with extensive customization
-- **oh-my-posh**: Cross-shell prompt theme engine (Catppuccin Mocha)
-- **starship**: Alternative cross-shell prompt
-- **fastfetch**: System information display with custom CHRON0'S-R1G branding
+- **WezTerm**: GPU-accelerated terminal with a modular Lua configuration
+- **PowerShell 7**: main shell, with a customised profile
+- **oh-my-posh**: prompt theme engine (Catppuccin Mocha)
+- **starship**: alternative prompt, with the jetpack preset
+- **fastfetch**: system information with a custom CHRON0'S-R1G logo
 
 ### Shell Enhancement Tools
-- **zoxide**: Smart directory navigation (replaces cd)
-- **eza**: Modern ls replacement with icons
-- **Terminal-Icons**: File and folder icons in terminal
-- **posh-git**: Git status integration in prompt
-
-</details>
-
-## Omarchy (Linux)
-
-The [`omarchy/`](omarchy/) folder holds a hacker-console setup for [Omarchy](https://omarchy.org/) (Arch + Hyprland + Quickshell), tested on Omarchy 4.6.1.
-
-![darknet wallpaper](omarchy/themes/darknet/backgrounds/1-netscape.jpg)
-
-<details>
-<summary><strong>What's included</strong></summary>
-
-- **darknet theme**: purple `#b14bff` accent, phosphor-green text, purple-black background, purple Yaru icons and the netscape wallpaper
-- **Custom top bar**: console layout with hex workspace labels, a `user@host` prompt showing the focused window, CPU/MEM/NET sparklines, a VPN status indicator and a centered clock, world clock and weather
-- **Bar shapes**: a frosted-glass plate behind the bar (`cyber`, `pill`, `tab` or `flat`)
-- **See-through terminals**: foot, kitty, ghostty and alacritty at 0.6 opacity
-- **Hyprland tweaks**: rounded window corners and blur under the bar plate
-- **Screensaver**: hides the bar so the screensaver covers the whole screen
+- **zoxide**: smart directory navigation, replacing `cd`
+- **eza**: `ls` replacement with icons
+- **Terminal-Icons**: file and folder icons in the terminal
+- **posh-git**: Git status in the prompt
 
 </details>
 
 <details>
-<summary><strong>Quick start</strong></summary>
+<summary><h2>YASB 3 Status Bar</h2></summary>
 
-```bash
-cd omarchy
-cp -r themes/darknet ~/.config/omarchy/themes/
-cp -r plugins/* ~/.config/omarchy/plugins/
-cp -r darknet-bar ~/.config/omarchy/
-ln -sf ~/.config/omarchy/darknet-bar/darknet-bar ~/.local/bin/darknet-bar
-darknet-bar snapshot          # save your current bar first
+The bar lives in [`windows/yasb3/`](windows/yasb3/), a port of the YASB 2 config to YASB 3, where widgets, themes and layouts are QML files. One line in its `config.yaml` switches between two looks on the same widgets:
 
-# Back up first: these replace your own files
-cp shell.json shell.toml ~/.config/omarchy/
-cp hypr/looknfeel.lua hypr/hyprland.lua ~/.config/hypr/
+**darknet** (`theme: darknet`, the default): the Omarchy palette, a `user@host:~$` prompt with the active window, `0x` workspaces with a glowing block that slides on every switch, CPU, memory, GPU and network sparklines, and a `[ ddd h:mm:ss AP ]` clock.
 
-omarchy theme set darknet
-omarchy restart shell
-```
+![YASB 3 bar, darknet look](windows/yasb3/screenshots/readme-darknet.png)
 
-Switch layouts and shapes afterwards with `darknet-bar console top` (`console`, `zephyr` or `original`) and `darknet-bar shape cyber` (`cyber`, `pill`, `tab` or `flat`).
+**chrono** (`theme: chrono`): the YASB 2 look, with island-style groups, bordered pills, CPU, memory and GPU rings and a gradient audio visualizer.
 
-See [`omarchy/README.md`](omarchy/README.md) for the full install, including the `shell.json`, `shell.toml` and Hyprland files, plus notes on third-party plugins and the lock screen.
+![YASB 3 bar, chrono look](windows/yasb3/screenshots/readme-chrono.png)
+
+In both looks:
+- **Left**: recycle bin, updates, GlazeWM workspaces, Quick Launch, window switcher, media and an audio visualizer
+- **Center**: GitHub, to-do list, clock, weather, Pomodoro and Claude usage
+- **Right**: memory, CPU, GPU, network traffic, drives, wallpapers, volume, notes, launchpad, Bluetooth, notifications, control center, a settings panel and an Orbit power menu
+
+The CPU, memory, GPU and Claude readouts are bold and turn green, yellow, orange or red as use rises. [`windows/yasb3/README.md`](windows/yasb3/README.md) has the install steps, the addons used, what changed from YASB 2 and how to update the widgets after a YASB update.
+
+The YASB 2 configs in [`windows/yasb/`](windows/yasb/) are kept for reference and no longer maintained.
 
 </details>
-
-## Architecture Highlights
 
 <details>
 <summary><strong>Modular Terminal Configuration</strong></summary>
@@ -97,7 +79,7 @@ This separation allows easy customization of specific aspects without touching u
 <details>
 <summary><strong>Dual Monitor Workspace Layout</strong></summary>
 
-Workspaces are distributed across two monitors for optimal workflow:
+Workspaces are distributed across two monitors:
 
 **Primary Monitor (0)**: Entertainment and gaming
 - Workspace 1: Gaming
@@ -115,9 +97,9 @@ Workspaces are distributed across two monitors for optimal workflow:
 </details>
 
 <details>
-<summary><strong>Intelligent Window Rules</strong></summary>
+<summary><strong>Window Rules for Games</strong></summary>
 
-Both window managers implement sophisticated rules for gaming applications:
+Both window managers have rules for gaming applications:
 
 **Floating Windows**: Game launchers and clients
 - League Client, Riot Client
@@ -132,55 +114,28 @@ Both window managers implement sophisticated rules for gaming applications:
 - Unity/Unreal Engine games
 - SDL-based applications
 
-This prevents window manager interference with fullscreen games while keeping launchers accessible.
+This keeps the window manager away from fullscreen games while launchers stay reachable.
 
 </details>
 
 <details>
 <summary><h2>PowerShell Profile Features</h2></summary>
 
-The PowerShell profile (`windows/pwsh/Microsoft.PowerShell_profile.ps1`) implements a robust initialization sequence:
+The PowerShell profile (`windows/pwsh/Microsoft.PowerShell_profile.ps1`) starts up in this order:
 
-1. **Path Management**: Ensures Scoop and WindowsApps are prioritized
-2. **Conditional Module Loading**: Safely imports available modules (Chocolatey, gsudoModule, Terminal-Icons, posh-git)
-3. **Prompt Customization**: oh-my-posh with Catppuccin theme
-4. **Smart Navigation**: zoxide integration with custom aliases
-5. **Visual Feedback**: Custom CHRON0'S-R1G ASCII banner and fastfetch system info
+1. **Path Management**: Scoop and WindowsApps come first on the path
+2. **Conditional Module Loading**: imports the modules that are installed (Chocolatey, gsudoModule, Terminal-Icons, posh-git)
+3. **Prompt**: oh-my-posh with the Catppuccin Mocha theme
+4. **Smart Navigation**: zoxide, with `cd` and `cdi` aliases
+5. **Banner**: the CHRON0'S-R1G ASCII banner and fastfetch system info
 
 ### Key Aliases and Functions
 
 - `cd` → Smart directory jump via zoxide
 - `cdi` → Interactive directory search
 - `deact` → Virtual environment deactivation with profile reload
-- `eza` → Enhanced file listing with icons
-- `wal` → pywal color scheme management
-
-</details>
-
-<details>
-<summary><h2>YASB Status Bar</h2></summary>
-
-The status bar is organized into three logical groupers:
-
-**Left Section**
-- Home menu with quick access links
-- Recycle bin indicator
-- Windows Update check
-- Window manager controls
-
-**Center Section**
-- Notification widgets (OBS, GitHub, notes)
-- Application launcher
-- Clock with calendar popup
-- Weather widget
-- Wallpaper switcher
-
-**Right Section**
-- Active taskbar with window icons
-- Media player controls
-- System monitor (CPU, Memory, GPU, Disk)
-- Bluetooth status
-- Power menu
+- `eza` → File listing with icons
+- `wal` → pywal colour schemes
 
 </details>
 
@@ -213,16 +168,19 @@ Custom keybindings designed to minimize conflicts with PowerShell and other appl
 <details>
 <summary><h2>Configuration Locations</h2></summary>
 
-Standard configuration paths follow Windows conventions:
+Where each config goes on Windows:
 
 ```
 C:\Users\USER\
 ├── .config\
 │   ├── fastfetch\config.jsonc
 │   ├── komorebi\komorebi.json
-│   └── yasb\
+│   └── yasb\                      # from windows/yasb3
 │       ├── config.yaml
-│       └── styles.css
+│       ├── themes\                # chrono.qml, darknet.qml
+│       ├── layouts\               # rail-islands.qml
+│       ├── common\                # shared drawing parts
+│       └── widgets\
 ├── .glzr\glazewm\config.yaml
 ├── .wezterm.lua (symlinked to dotfiles)
 ├── scoop\apps\oh-my-posh\current\themes\
@@ -230,8 +188,6 @@ C:\Users\USER\
 ```
 
 </details>
-
-## Quick Start Commands
 
 ### Reload Configurations
 
@@ -244,6 +200,9 @@ Ctrl+R
 
 # GlazeWM
 Alt+Shift+R
+
+# YASB (needed after adding a file; saved edits reload on their own)
+yasbc reload
 ```
 
 ### Query Window Manager State
@@ -271,7 +230,7 @@ Get-Module
 
 ### GlazeWM Shortcuts
 
-**Focus Workspaces**: `Alt+1` through `Alt+9`
+**Focus Workspaces**: `Alt+1` through `Alt+9`, or click a workspace or scroll over it on the bar
 
 **Move Windows**: `Alt+Shift+1` through `Alt+Shift+9` (moves and follows)
 
@@ -303,25 +262,11 @@ To default to WSL on startup, uncomment in `wezterm.lua`:
 config.default_domain = 'WSL:Kali'
 ```
 
-### Wallpaper Management
+### Wallpapers
 
-The YASB wallpaper widget integrates with pywal for automatic color scheme generation:
+YASB's Wallpapers widget shows a gallery of the folders set in `widgets\Wallpapers\Wallpapers.qml`, with their subfolders, and plays a split transition when you pick one.
 
-```yaml
-run_after:
-  - "wal -i '{image}'"
-  - "pwsh -File C:\Users\USER\.config\yasb\inject-wal-colors.ps1"
-```
-
-Wallpapers are loaded from: `C:\Users\USER\Downloads\wALLpapers`
-
-### OBS Integration
-
-YASB includes live OBS recording status:
-- Host: 192.168.2.38:4455
-- Shows recording/paused/stopped state
-- Blinking icon during recording
-- Hidden when not recording
+[`windows/yasb3/wallpapers/`](windows/yasb3/wallpapers/) has the darknet wallpaper at 2560x1440, re-rendered from the Omarchy one, and `netscape_hq.py`, which generates it.
 
 </details>
 
@@ -330,7 +275,7 @@ YASB includes live OBS recording status:
 
 ### Safe Module Loading Pattern
 
-The PowerShell profile uses defensive programming for module imports:
+The PowerShell profile imports a module only when it's installed:
 
 ```powershell
 foreach ($m in 'gsudoModule', 'Terminal-Icons', 'posh-git') {
@@ -400,10 +345,53 @@ zoxide query --list  # Should show tracked directories
 
 ### YASB Status Bar Issues
 
-1. Verify GlazeWM is running: `Get-Process glazewm`
-2. Check config syntax: `C:\Users\USER\.config\yasb\config.yaml`
-3. Review YASB logs (if available)
-4. Restart via GlazeWM startup commands
+1. Read `%USERPROFILE%\.config\yasb\yasb.log`, or follow it with `yasbc log`. A QML error names the file it's in.
+2. After adding a file, run `yasbc reload`. A new file logs `File name case mismatch` until YASB restarts.
+3. If a widget turns back to YASB's stock look after an update, run `windows\yasb3\update-widgets.ps1`.
+4. The workspaces widget needs GlazeWM running: `Get-Process glazewm`
+
+</details>
+
+## Omarchy (Linux)
+
+The [`omarchy/`](omarchy/) folder holds a hacker-console setup for [Omarchy](https://omarchy.org/) (Arch + Hyprland + Quickshell), tested on Omarchy 4.6.1.
+
+![darknet wallpaper](omarchy/themes/darknet/backgrounds/1-netscape.jpg)
+
+<details>
+<summary><strong>What's included</strong></summary>
+
+- **darknet theme**: purple `#b14bff` accent, phosphor-green text, purple-black background, purple Yaru icons and the netscape wallpaper
+- **Custom top bar**: console layout with hex workspace labels, a `user@host` prompt showing the focused window, CPU/MEM/NET sparklines, a VPN status indicator and a centered clock, world clock and weather
+- **Bar shapes**: a frosted-glass plate behind the bar (`cyber`, `pill`, `tab` or `flat`)
+- **See-through terminals**: foot, kitty, ghostty and alacritty at 0.6 opacity
+- **Hyprland tweaks**: rounded window corners and blur under the bar plate
+- **Screensaver**: hides the bar so the screensaver covers the whole screen
+
+</details>
+
+<details>
+<summary><strong>Quick start</strong></summary>
+
+```bash
+cd omarchy
+cp -r themes/darknet ~/.config/omarchy/themes/
+cp -r plugins/* ~/.config/omarchy/plugins/
+cp -r darknet-bar ~/.config/omarchy/
+ln -sf ~/.config/omarchy/darknet-bar/darknet-bar ~/.local/bin/darknet-bar
+darknet-bar snapshot          # save your current bar first
+
+# Back up first: these replace your own files
+cp shell.json shell.toml ~/.config/omarchy/
+cp hypr/looknfeel.lua hypr/hyprland.lua ~/.config/hypr/
+
+omarchy theme set darknet
+omarchy restart shell
+```
+
+Switch layouts and shapes afterwards with `darknet-bar console top` (`console`, `zephyr` or `original`) and `darknet-bar shape cyber` (`cyber`, `pill`, `tab` or `flat`).
+
+See [`omarchy/README.md`](omarchy/README.md) for the full install, including the `shell.json`, `shell.toml` and Hyprland files, plus notes on third-party plugins and the lock screen.
 
 </details>
 
@@ -436,4 +424,3 @@ Personal dotfiles configuration - use and modify as needed.
 ## Additional Resources
 
 For detailed architecture information and development guidance, see `chronoblaze` on discord.
-
