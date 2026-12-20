@@ -8,7 +8,13 @@ A keyboard-driven Windows 11 desktop: GlazeWM tiling, a YASB 3 status bar in two
 
 ![darknet wallpaper](windows/yasb3/wallpapers/preview.jpg)
 
+**darknet** look (the default):
+
 ![YASB 3 bar, darknet look](windows/yasb3/screenshots/readme-darknet.png)
+
+**chrono** look (the YASB 2 style):
+
+![YASB 3 bar, chrono look](windows/yasb3/screenshots/readme-chrono.png)
 
 <details>
 <summary><strong>Core Components</strong></summary>
