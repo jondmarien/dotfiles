@@ -98,6 +98,7 @@ widgets/Burpcord/           V2's burpcord custom widget and its script (not on t
 backup-basic-yasb3/         the live config folder as it was before this port
 screenshots/                real renders of the bar
 update-widgets.ps1          updates the widget copies after a YASB update and keeps their imports
+wallpapers/                 the Omarchy darknet wallpaper at 2560x1440, with 100.x addresses, and its generator
 ```
 
 ### How the widget files work
@@ -154,11 +155,11 @@ run `yasbc reload`.
 
 ### Deploy
 
-Copy everything except `README.md`, `update-widgets.ps1`, `backup-basic-yasb3/` and `screenshots/` into
+Copy everything except `README.md`, `update-widgets.ps1`, `backup-basic-yasb3/`, `screenshots/` and `wallpapers/` into
 `C:\Users\nucle\.config\yasb`, then restart YASB:
 
 ```powershell
-robocopy . "$env:USERPROFILE\.config\yasb" /E /XD backup-basic-yasb3 screenshots /XF README.md update-widgets.ps1
+robocopy . "$env:USERPROFILE\.config\yasb" /E /XD backup-basic-yasb3 screenshots wallpapers /XF README.md update-widgets.ps1
 ```
 
 ```powershell
