@@ -40,7 +40,7 @@ visualizer gradient, Quick Launch providers) all came back. That's without a sin
 | --- | --- | --- |
 | bin | `RecycleBin` (this port's own widget, on V3's RecycleBin service) | Ported. Left-click opens the bin, middle-click empties it. |
 | update_check | `Updates` | Ported: winget only, every 60 minutes |
-| wm_controls → glazewm_workspaces | `Workspaces` (this port's own, from YASB's GlazewmWorkspaces) | Ported, on its own island |
+| wm_controls → glazewm_workspaces | `Workspaces` (this port's own, from YASB's GlazewmWorkspaces) | Ported, on its own island. The shown workspace's highlight slides to the new one on every switch (Alt+#, click or scroll). |
 | quick_launch | `QuickLaunch` | Ported, all 25 providers with V2's prefixes and order |
 | window_switcher | `WindowSwitcher` | Ported: alt+w, previews |
 | media_lite | `Media` | **Changed**: no Media Lite in V3. The full Media widget shows the thumbnail, title and artist. |
@@ -88,7 +88,7 @@ themes/darknet.qml          the Omarchy palette, from omarchy/themes/darknet
 layouts/rail-islands.qml    IslandBar: 4 px rail, 12 px islands (V2 style: "adaptive"), for both themes
 common/                     drawn parts the widget files share: Pill, Ring, Spark
 widgets/<Builtin>/          settings copies of 18 YASB widgets, each with its manifest.json
-widgets/Workspaces/         GlazeWM workspaces: chrono buttons, or darknet 0x cells and sliding block
+widgets/Workspaces/         GlazeWM workspaces: chrono buttons or darknet 0x cells, each with a sliding highlight
 widgets/RecycleBin/         V2's bin
 widgets/Split/              ends one island and starts the next: the Grouper stand-in
 widgets/Claude/             the amnweb.claudeusage addon with its % bold and coloured by use

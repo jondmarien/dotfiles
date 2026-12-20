@@ -50,6 +50,8 @@ Item {
         const focused = workspaces.findIndex(workspace => workspace.focused)
         return focused >= 0 ? focused : workspaces.findIndex(workspace => workspace.displayed)
     }
+    // The shown workspace's cell, for chrono's sliding fill
+    property Item shownCell: null
     // darknet cells are all one width, so the block can slide by index
     readonly property real cellWidth: hexMetrics.advanceWidth("0xA") + 14
 
@@ -113,6 +115,23 @@ Item {
         Behavior on x { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
     }
 
+    // chrono's fill behind the shown workspace, sliding to it the same way. Its cells differ in width, so it follows
+    // the cell that is shown, which sets itself as shownCell.
+    Rectangle {
+        readonly property Item target: root.shownCell
+
+        visible: !root.darknet && workspaceList.connected && target !== null
+        x: buttons.x + (target?.x ?? 0)
+        y: buttons.y + (target?.y ?? 0)
+        width: target?.width ?? 0
+        height: target?.height ?? 0
+        radius: 5
+        color: root.settings.shownColor
+
+        Behavior on x { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+        Behavior on width { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+    }
+
     Row {
         id: buttons
 
@@ -134,12 +153,15 @@ Item {
                 width: root.darknet ? root.cellWidth : Math.max(26, content.implicitWidth + 16)
                 height: Math.max(0, Math.min(root.bar.height - 10, 22))
 
-                // chrono's button fill
+                onShownChanged: if (shown) root.shownCell = cell
+                Component.onCompleted: if (shown) root.shownCell = cell
+
+                // chrono's fill under the pointer; the shown workspace's fill slides behind the cells
                 Rectangle {
                     anchors.fill: parent
-                    visible: !root.darknet
+                    visible: !root.darknet && !cell.shown && mouse.containsMouse
                     radius: 5
-                    color: cell.shown ? root.settings.shownColor : mouse.containsMouse ? root.settings.hoverColor : "transparent"
+                    color: root.settings.hoverColor
                 }
 
                 Row {
