@@ -3,8 +3,8 @@ import Yasb.Themes
 
 // ilya: the look of windows/yasb/ilya (YASB 2) in YASB 3. Colours come from ilya's styles.css, which hard-codes a
 // Catppuccin Mocha style palette; the V2 hover colour came from the Windows accent (yasb_colors.css).
-// The properties and function after the four groups are this port's own: the widget copies in widgets\ and
-// layouts\ilya.qml read them, so the same widgets draw the ilya or the darknet look from the theme alone.
+// The properties and function after the four groups are this port's own: the widget copies in widgets\
+// read them, so the same widgets draw the ilya or the darknet look from the theme alone.
 Theme {
     colors {
         text: "#ffffff"                                 // styles.css * { color: #ffffff }

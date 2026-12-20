@@ -98,7 +98,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: root.cellWidth - 4
         height: Math.max(0, Math.min(root.bar.height - 10, 22))
-        radius: 2
+        radius: 5
         color: root.settings.accentColor
         layer.enabled: visible
         layer.effect: MultiEffect {

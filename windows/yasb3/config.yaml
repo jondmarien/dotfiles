@@ -1,14 +1,14 @@
 # ilya, ported from YASB 2 (windows/yasb/ilya) to YASB 3. Every option is explained at https://docs.yasb.dev/preview
 # YASB 3 can't read a V2 config: this file only lists bars and widget names. Each widget's options and look are in
-# widgets\<Name>\<Name>.qml, the colours and fonts in themes\, the bar's shape in layouts\ilya.qml.
+# widgets\<Name>\<Name>.qml, the colours and fonts in themes\, the bar's shape in layouts\rail-islands.qml.
 
 update_check: true
-# ilya: your V2 look. darknet: the Omarchy darknet look on the same widgets.
-# To compare, set theme: darknet here and layout: darknet below (ilya and ilya to go back).
+# ilya: your V2 look. darknet: the Omarchy darknet palette and widget looks on the same islands.
+# Change this one line to compare.
 theme: ilya
 bars:
   status-bar:
-    layout: ilya              # layouts\ilya.qml: islands. layouts\darknet.qml: one flat bar
+    layout: rail-islands      # layouts\rail-islands.qml: islands on a rail, for both themes
     screens:
       - '*'
     edge: top
@@ -34,7 +34,7 @@ bars:
         - Clock
         - Weather             # V2 open_meteo
         - amnweb.pomodoro     # addon, installed
-        - amnweb.claudeusage  # addon, installed
+        - Claude              # the amnweb.claudeusage addon (installed), its % bold and coloured by use
         # codex_usage: no V3 widget or addon
       right:
         - Memory              # V2 hardware_widget Grouper: memory, cpu, gpu, traffic and disk, on one island

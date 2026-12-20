@@ -13,6 +13,7 @@ Cpu {
     readonly property string sparkName: "CPU"
 
     settings {
+        font.weight: Font.Bold
         // Label placeholders: {info[percent][total]} and {info[percent][core]} (every core, space-separated) in %,
         // {info[freq][current]} and {info[freq][max]} (base) in MHz, {info[cores][physical]} {info[cores][total]}.
         // :.2f after a name gives two decimals, as {info[freq][current]:.2f}. Right-click shows the alternate label.

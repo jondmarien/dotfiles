@@ -2,7 +2,7 @@ import QtQuick
 import Yasb.Themes
 
 // darknet: the Omarchy palette from omarchy/themes/darknet (colors.toml, shell.bar.toml) on the same widgets.
-// Sharp corners, green-on-black text, purple accent. Set theme: darknet in config.yaml to switch.
+// Rounded like ilya, green-on-black text, purple accent. Set theme: darknet in config.yaml to switch.
 Theme {
     colors {
         text: "#a8e6b4"                                 // foreground
@@ -43,7 +43,7 @@ Theme {
     popup {
         background: Qt.alpha("#07050c", 0.92)
         border: Qt.alpha("#b14bff", 0.45)
-        radius: 0
+        radius: 8
         gap: 6
         openDuration: 160
         closeDuration: 120
@@ -54,26 +54,27 @@ Theme {
     menu {
         background: "#0b0814"
         border: Qt.alpha("#b14bff", 0.45)
-        radius: 0
+        radius: 8
         font.family: "JetBrainsMono NFP"
         font.pixelSize: 12
         openDuration: 120
     }
 
-    // This port's own values, read by the widget copies and layouts\ilya.qml
+    // This port's own values, read by the widget copies
     property string variant: "darknet"
     property color pill: "transparent"
     property color pillBorder: "transparent"
-    property real pillRadius: 0
+    property real pillRadius: 5
     property real pillHeight: 24
     property list<color> visualizer: ["#00ff41", "#00e5c0", "#b14bff"]
     property color ringColor: "#b14bff"
     property color ringTrack: "#2a1645"
 
-    // Lines and labels in the text colour, moving to the alert colours under load
+    // Readouts and sparklines from green to red as load rises, at ilya's 25/50/90 thresholds
     function usageColor(percent: real): color {
-        if (percent < 60) return "#a8e6b4"
-        if (percent < 85) return "#ffb000"
-        return "#ff3b5c"
+        if (percent <= 25) return "#00ff41"     // green
+        if (percent <= 50) return "#ffd25a"     // bright_yellow
+        if (percent <= 90) return "#ff7a1a"     // orange
+        return "#ff3b5c"                        // red
     }
 }

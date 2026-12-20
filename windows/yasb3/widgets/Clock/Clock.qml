@@ -3,16 +3,13 @@ import Yasb.Widgets
 import "../../common" as Kit
 
 // YASB's Clock with its settings; change any value here
-// Port: ilya's clock: {%a, %d %b - %I:%M %p}; darknet: Omarchy's odometer
+// Port: ilya's clock: {%a, %d %b - %I:%M %p}; darknet: Omarchy's console clock, [ ddd h:mm:ss AP ]
 Clock {
     id: root
     readonly property bool darknet: theme.variant === "darknet"
-    // darknet: the label's text stays, unseen, under the odometer, which keeps its size and clicks
-    color: darknet ? "transparent" : settings.popupTextColor
-    rightPadding: darknet ? Math.max(0, odometer.implicitWidth - contentWidth) : 0
 
     settings {
-        format: root.darknet ? "hh:mm:ss AP" : "ddd, dd MMM - hh:mm AP"
+        format: root.darknet ? "'[ 'ddd h:mm:ss AP' ]'" : "ddd, dd MMM - hh:mm AP"
         alternateFormat: "dddd, dd MMMM yyyy - hh:mm AP"
         locale: ""
         timeZones: []
@@ -47,17 +44,4 @@ Clock {
     }
 
     Kit.Pill { theme: root.theme; inset: 8 }
-
-    Kit.Odometer {
-        id: odometer
-        visible: root.darknet
-        anchors.verticalCenter: parent.verticalCenter
-        x: root.leftPadding
-        text: root.text
-        font: root.font
-        block: root.theme.colors.accent
-        ink: root.theme.colors.background
-        textColor: root.theme.colors.text
-        digitHeight: Math.max(12, root.bar.height - 12)
-    }
 }
