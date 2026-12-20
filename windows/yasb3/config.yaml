@@ -31,6 +31,7 @@ bars:
         - AudioVisualizer
       center:
         - Github
+        - amnweb.todo         # addon, installed: your to-do list
         - Clock
         - Weather             # V2 open_meteo
         - amnweb.pomodoro     # addon, installed
@@ -51,5 +52,6 @@ bars:
         - Notifications
         - amnweb.controlcenter  # addon, installed
         - avodahrwx.prefs     # addon, installed: one settings panel for the addons that support it, such as Drives
-        - PowerMenu
+        - amnweb.orbit        # addon, installed: the power menu, a ring of orbs you hold to run. widgets\PowerMenu is
+                              # the ported built-in, kept to swap back
         # Defined in V2 but not on its bar, ported and ready to add: GlazewmRestore, Burpcord

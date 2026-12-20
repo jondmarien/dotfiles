@@ -61,7 +61,7 @@ visualizer gradient, Quick Launch providers) all came back. That's without a sin
 | bluetooth | `Bluetooth` | Ported |
 | notifications | `Notifications` | Ported |
 | control_center | `amnweb.controlcenter` (addon) | Ported, in the addon's own look |
-| power_menu | `PowerMenu` | Ported. **Changed**: V3's buttons have no Hibernate and no Cancel. |
+| power_menu | `amnweb.orbit` (addon) | **Changed**: the actions burst out as a ring of orbs, and you hold one to run it. The ported built-in `PowerMenu` (no Hibernate or Cancel) is kept in `widgets\PowerMenu` to swap back. |
 
 These are lost across the whole bar:
 
@@ -141,10 +141,12 @@ run `yasbc reload`.
 - [x] Addons already installed and used: `amnweb.pomodoro`, `amnweb.claudeusage`, `amnweb.controlcenter`,
   `avodahrwx.drives`.
 - [x] `amnweb.notes`, installed with `yasbc addons install amnweb.notes` and on the bar.
-- [x] `avodahrwx.prefs`, installed and on the bar before PowerMenu. It's new in V3, not a V2 widget: a button that
+- [x] `amnweb.orbit`, installed and on the bar as the power menu, in place of `PowerMenu`.
+- [x] `avodahrwx.prefs`, installed and on the bar before the power menu. It's new in V3, not a V2 widget: a button that
   opens one settings panel for the addons that support it, such as `avodahrwx.drives`.
 - [ ] Optional, for drive health in the Drives popup: LibreHardwareMonitor's web server on port 8085.
-- Installed but not used: `amnweb.hwmonitor`, `amnweb.todo`, `avodahrwx.displays`, `amnweb.floatingislands`,
+- [x] `amnweb.todo`, installed and on the bar between Github and the clock. It's new in V3, not a V2 widget.
+- Installed but not used: `amnweb.hwmonitor`, `avodahrwx.displays`, `amnweb.floatingislands`,
   `amnweb.rosepine`. `amnweb.hwmonitor` is the closest addon to your hardware Grouper: CPU, memory and GPU in one
   widget, with network in its popup. This port keeps the three built-ins instead, so each keeps its own popup and
   graph.
