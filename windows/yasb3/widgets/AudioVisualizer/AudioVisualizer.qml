@@ -38,7 +38,7 @@ AudioVisualizer {
         // Grow from the middle instead of the bottom
         mirror: true
         // Fade at the ends in pixels: one number for both, or [left, right]
-        edgeFade: 1,1
+        edgeFade: [1, 1]
         // Bars style
         barCount: 16
         barWidth: 4
