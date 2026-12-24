@@ -11,9 +11,9 @@ AudioVisualizer {
 
     settings {
         // "auto" follows the Windows default output device, or a device's full name like "Speakers (Realtek(R) Audio)"
-        source: "auto"
+        source: "SteelSeries Sonar - Media (SteelSeries Sonar Virtual Audio Device)"
         // bars, dots or waves
-        style: "bars"
+        style: "waves"
         // Height of the drawing in pixels
         graphHeight: 16
         // 0 to 100: higher is smoother and slower
@@ -28,17 +28,17 @@ AudioVisualizer {
         freqMin: 50
         freqMax: 12000
         // Hide while nothing plays, hideIdleAfter milliseconds after the audio stops
-        hideIdle: false
+        hideIdle: true
         hideIdleAfter: 2000
         // mono or stereo. monoChannel is what mono shows: average, left or right
-        channels: "mono"
+        channels: "stereo"
         monoChannel: "average"
         // Mono: high to low frequencies. Stereo: bass on the outside edges instead of the middle
         reverse: false
         // Grow from the middle instead of the bottom
-        mirror: false
+        mirror: true
         // Fade at the ends in pixels: one number for both, or [left, right]
-        edgeFade: 0
+        edgeFade: 1,1
         // Bars style
         barCount: 16
         barWidth: 4
