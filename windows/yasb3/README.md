@@ -46,7 +46,7 @@ visualizer gradient, Quick Launch providers) all came back. That's without a sin
 | media_lite | `Media` | **Changed**: no Media Lite in V3. The full Media widget shows the thumbnail, title and artist. |
 | audio_visualizer | `AudioVisualizer` | Ported, with the gradient |
 | github | `Github` | Ported |
-| clock | `Clock` | Ported. **Lost**: the alarm and timer (V2 middle and right click) and holidays. |
+| clock | `Clock` | Ported. Alarms and timers are in the calendar popup (left-click), not on V2's middle and right click. **Lost**: holidays. |
 | open_meteo | `Weather` | Ported, with V2's Nerd Font weather glyphs. **Lost**: the hourly rain/snow buttons and animations. |
 | pomodoro | `amnweb.pomodoro` (addon) | Ported, in the addon's own look: a ring and the accent colour, no pill |
 | claude_usage | `Claude` (this port's own: the `amnweb.claudeusage` addon, wrapped) | Ported. The addon's label, `Claude {five_hour}%`, in bold and coloured by use. |
@@ -190,6 +190,9 @@ restarts.
   folder (the default), then copy the changed `widgets\` folders back here, or run it here with
   `-ConfigDir <this folder>`. `Workspaces`, `RecycleBin`, `Split`, `Prompt`, `Claude`, `GlazewmRestore` and
   `Burpcord` are this port's own, so YASB never swaps them out.
+  A Dev build can also change a widget's options without raising its version, as `Clock` did in dev-29c856c2. Then
+  YASB says everything is up to date, but the widget is missing from the bar and `yasb.log` names the option. Set
+  `version` to 0 in that copy's `manifest.json` and run the script again.
 
 ## Where I disagree with the reference draft
 
