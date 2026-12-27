@@ -33,6 +33,7 @@ bars:
         - Github
         - amnweb.todo         # addon, installed: your to-do list
         - Clock
+        - Obs                 # recording and streaming in OBS Studio; faint while OBS is closed
         - Weather             # V2 open_meteo
         - amnweb.pomodoro     # addon, installed
         - Claude              # the amnweb.claudeusage addon (installed), its % bold and coloured by use

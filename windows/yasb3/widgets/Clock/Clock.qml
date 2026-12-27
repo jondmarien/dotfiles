@@ -12,7 +12,10 @@ Clock {
         format: root.darknet ? "'[ 'ddd h:mm:ss AP' ]'" : "ddd, dd MMM - hh:mm AP"
         alternateFormat: "dddd, dd MMMM yyyy - hh:mm AP"
         locale: ""
+        // The first one shows on the bar until you pick another in the popup; empty for local time
         timeZones: []
+        // Names the city on the bar
+        tooltip: true
         showWeekNumbers: false
         // false leaves only the calendar
         showAlarms: true
@@ -71,7 +74,7 @@ Clock {
         popupOpenDuration: theme.popup.openDuration
         popupCloseDuration: theme.popup.closeDuration
         popupTitleFont.family: theme.popup.font.family
-        popupTitleFont.pixelSize: 16
+        popupTitleFont.pixelSize: 12
         popupTitleFont.weight: 600
         popupTabFont.family: theme.popup.font.family
         popupTabFont.pixelSize: 12

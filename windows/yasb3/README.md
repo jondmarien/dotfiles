@@ -47,6 +47,7 @@ visualizer gradient, Quick Launch providers) all came back. That's without a sin
 | audio_visualizer | `AudioVisualizer` | Ported, with the gradient |
 | github | `Github` | Ported |
 | clock | `Clock` | Ported. Alarms and timers are in the calendar popup (left-click), not on V2's middle and right click. **Lost**: holidays. |
+| none on this bar | `Obs` | New: YASB's OBS widget, beside the clock. Faint while OBS is closed; the recording or streaming time shows while live. |
 | open_meteo | `Weather` | Ported, with V2's Nerd Font weather glyphs. **Lost**: the hourly rain/snow buttons and animations. |
 | pomodoro | `amnweb.pomodoro` (addon) | Ported, in the addon's own look: a ring and the accent colour, no pill |
 | claude_usage | `Claude` (this port's own: the `amnweb.claudeusage` addon, wrapped) | Ported. The addon's label, `Claude {five_hour}%`, in bold and coloured by use. |
@@ -173,7 +174,10 @@ restarts.
 
 - [ ] **Weather location**: open the Weather popup and set it.
 - [ ] **Launchpad**: add your apps and groups. Your V2 icons are in `windows/yasb/ilya/launchpad/icons`.
-- [ ] **GitHub**: sign in from the widget, or set `token: Environment.value("GITHUB_TOKEN")` with the token in `.env`.
+- [ ] **GitHub**: sign in from the widget, or set `token: Environment.value("GITHUB_TOKEN")` with the token in `.env`
+  and `import Yasb` at the top of the file.
+- [ ] **OBS**: turn on the server in OBS under Tools > WebSocket Server Settings, and put its password in `.env` as
+  `OBS_PASSWORD=...`. Then restart YASB.
 - [ ] **Claude usage label**, if you want V2's `5h% · reset`: add a `label` line to the `settings` in
   `widgets\Claude\Claude.qml`, such as `label: "Claude {five_hour}% · {five_hour_reset}"`. That file is yours, so
   addon updates keep it.
